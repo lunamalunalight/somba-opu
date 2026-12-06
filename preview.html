@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Somba Opu — Vector Asset Kit Preview</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #310812;
+      --border: rgba(197, 149, 83, 0.4);
+      --gold: #C59553;
+      --gold-light: #F3DEC0;
+      --crimson: #7D1329;
+      --text: #FFF6E8;
+      --muted: #D5B996;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #161022 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 24px 72px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(140, 29, 44, 0.45);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card.vertical {
+      grid-column: span 1;
+    }
+
+    .preview-box {
+      background: #03050a;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card.vertical .preview-box img {
+      max-height: 540px;
+      width: auto;
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .dim-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      font-family: Consolas, monospace;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .layer-pill {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d6deeb;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Projection Mapping &amp; Instagram Reels Kit</div>
+      <h1>SOMBA OPU — VECTOR ASSETS</h1>
+      <p>
+        Paket 8 aset vektor SVG bergaya modern minimalis dengan kontras tinggi (navy gelap, emas, dan merah marun).
+        Setiap file memiliki grup layer terstruktur (<code>&lt;g id="..."&gt;</code>) yang siap dianimasikan di Adobe After Effects, Illustrator, atau Resolume.
+      </p>
+      <div class="palette">
+        <div class="swatch"><span class="swatch-dot" style="background:#310812"></span><span>#310812 Deep Burgundy</span></div>
+        <div class="swatch"><span class="swatch-dot" style="background:#000000"></span><span>#000000 Pure Black</span></div>
+        <div class="swatch"><span class="swatch-dot" style="background:#7D1329"></span><span>#7D1329 Royal Maroon</span></div>
+        <div class="swatch"><span class="swatch-dot" style="background:#C59553"></span><span>#C59553 Antique Gold</span></div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/01-benteng-somba-opu.svg" alt="Benteng Somba Opu" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">01. Benteng Somba Opu</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Latar utama Benteng Somba Opu lengkap dengan gerbang lengkung ikonik, dinding bata merah marun, siluet atap Balla Lompoa, dan meriam benteng.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-sky</span>
+            <span class="layer-pill">#layer-celestial-rays</span>
+            <span class="layer-pill">#layer-distant-roofs</span>
+            <span class="layer-pill">#layer-fortress-walls</span>
+            <span class="layer-pill">#layer-main-gate</span>
+            <span class="layer-pill">#layer-cannons</span>
+            <span class="layer-pill">#layer-foreground-ground</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/02-kapal-pinisi-makassar.svg" alt="Kapal Pinisi Makassar" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">02. Kapal Pinisi &amp; Laut Makassar</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Kapal Pinisi tradisional dengan 7 layar geometris tegas, bulan emas dengan cincin kompas navigasi, dan 3 lapisan ombak terpisah untuk animasi parallax.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-sky</span>
+            <span class="layer-pill">#layer-moon-compass</span>
+            <span class="layer-pill">#layer-waves-back</span>
+            <span class="layer-pill">#layer-pinisi-ship</span>
+            <span class="layer-pill">#layer-waves-mid</span>
+            <span class="layer-pill">#layer-waves-front</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/03-sultan-hasanuddin-prajurit.svg" alt="Sultan Hasanuddin & Prajurit Gowa" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">03. Sultan Hasanuddin &amp; Prajurit Gowa</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Siluet heroik Sultan Hasanuddin dengan Passapu Makassar, tombak panji, dan Badik di tengah aura matahari emas, didampingi formasi prajurit Gowa.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-aura</span>
+            <span class="layer-pill">#layer-hero-halo</span>
+            <span class="layer-pill">#layer-warriors-left</span>
+            <span class="layer-pill">#layer-warriors-right</span>
+            <span class="layer-pill">#layer-sultan-hasanuddin</span>
+            <span class="layer-pill">#layer-stage-base</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/04-ornamen-motif-makassar.svg" alt="Ornamen & Motif Tradisional Makassar" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">04. Ornamen &amp; Motif Makassar</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Kit bingkai, sudut ukiran geometris, divider, dan medali transisi untuk overlay projection mapping. Matikan <code>#layer-bg-dark</code> untuk overlay transparan.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-dark</span>
+            <span class="layer-pill">#layer-frame-border</span>
+            <span class="layer-pill">#layer-top-bottom-dividers</span>
+            <span class="layer-pill">#layer-side-bands</span>
+            <span class="layer-pill">#layer-transition-medallion</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/06-pertunjukan-tari-pakarena.svg" alt="Pertunjukan Tari Pakarena & Ganrang" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">06. Pertunjukan Tari Pakarena &amp; Ganrang</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Siluet penari Pakarena dengan Baju Bodo &amp; kipas emas di panggung sorot, didampingi penabuh gendang Ganrang dan cincin gelombang ritme.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-stage</span>
+            <span class="layer-pill">#layer-rhythm-rings</span>
+            <span class="layer-pill">#layer-pakarena-dancers</span>
+            <span class="layer-pill">#layer-ganrang-musicians</span>
+            <span class="layer-pill">#layer-stage-floor</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/07-pasar-rempah-somba-opu.svg" alt="Pasar Tradisional & Niaga Rempah Somba Opu" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">07. Pasar Tradisional &amp; Niaga Rempah</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Suasana pasar niaga Somba Opu lengkap dengan lentera gantung, kios kayu &amp; karung rempah, timbangan emas di tengah, serta siluet pedagang.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-market</span>
+            <span class="layer-pill">#layer-lanterns</span>
+            <span class="layer-pill">#layer-market-stalls</span>
+            <span class="layer-pill">#layer-trade-scale</span>
+            <span class="layer-pill">#layer-traders</span>
+            <span class="layer-pill">#layer-market-ground</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview-box">
+          <img src="svg/08-transaksi-rempah-di-laut.svg" alt="Transaksi Rempah-Rempah di Laut Makassar" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">08. Transaksi Rempah-Rempah di Laut</h2>
+            <span class="dim-tag">1920 × 1080 (16:9)</span>
+          </div>
+          <p class="card-desc">Pertemuan kapal niaga Makassar &amp; kapal dagang Nusantara dengan jalur lengkung pertukaran rempah-emas dan sampan pengantar muatan di tengah laut.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-bg-sea-sky</span>
+            <span class="layer-pill">#layer-spice-exchange</span>
+            <span class="layer-pill">#layer-waves-back</span>
+            <span class="layer-pill">#layer-ship-left</span>
+            <span class="layer-pill">#layer-ship-right</span>
+            <span class="layer-pill">#layer-sampan</span>
+            <span class="layer-pill">#layer-waves-front</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card vertical">
+        <div class="preview-box">
+          <img src="svg/05-poster-instagram-somba-opu.svg" alt="Poster Instagram Somba Opu" />
+        </div>
+        <div class="card-body">
+          <div class="card-header">
+            <h2 class="card-title">05. Cover / Poster Instagram Reels</h2>
+            <span class="dim-tag">1080 × 1920 (9:16)</span>
+          </div>
+          <p class="card-desc">Cover vertikal 9:16 siap pakai untuk Instagram Reels &amp; Story dengan safe-zone UI, ilustrasi komposit Benteng + Pinisi, serta teks SVG yang mudah diedit.</p>
+          <div class="layers">
+            <span class="layer-pill">#layer-ig-bg</span>
+            <span class="layer-pill">#layer-ig-frame</span>
+            <span class="layer-pill">#layer-ig-header</span>
+            <span class="layer-pill">#layer-ig-hero-art</span>
+            <span class="layer-pill">#layer-ig-typography</span>
+            <span class="layer-pill">#layer-ig-footer</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

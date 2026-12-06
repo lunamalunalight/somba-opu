@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Ornamen &amp; Motif Tradisional Makassar - Projection Mapping Frame &amp; Transition Kit (16:9)</title>
+  <defs>
+    <linearGradient id="goldOrnament" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7214"/>
+    </linearGradient>
+
+    <linearGradient id="crimsonBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5C121D"/>
+      <stop offset="50%" stop-color="#9E1B2E"/>
+      <stop offset="100%" stop-color="#5C121D"/>
+    </linearGradient>
+
+    <!-- Reusable Makassar Geometric Diamond Pattern (Inspired by Lipa Sabbe / Tenun Sutera) -->
+    <pattern id="tenunDiamond" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="none"/>
+      <polygon points="30,6 54,30 30,54 6,30" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.35"/>
+      <polygon points="30,18 42,30 30,42 18,30" fill="#D4AF37" opacity="0.18"/>
+      <circle cx="30" cy="30" r="3" fill="#FFE699" opacity="0.45"/>
+    </pattern>
+
+    <!-- Reusable Corner Motif Symbol -->
+    <g id="corner-motif">
+      <!-- Outer L-bracket -->
+      <path d="M0,0 L210,0 L185,22 L22,22 L22,185 L0,210 Z" fill="url(#goldOrnament)"/>
+      <!-- Inner Crimson Accent -->
+      <path d="M32,32 L155,32 L135,50 L50,50 L50,135 L32,155 Z" fill="#8C1D2C" stroke="#F2C94C" stroke-width="2"/>
+      <!-- Geometric Diamond Floral Node -->
+      <polygon points="88,88 118,58 148,88 118,118" fill="none" stroke="#FFE699" stroke-width="2.5"/>
+      <polygon points="103,88 118,73 133,88 118,103" fill="#D4AF37"/>
+      <line x1="50" y1="50" x2="96" y2="96" stroke="#D4AF37" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <!-- LAYER 1: Dark Background (Toggle OFF in AE/Resolume for Transparent Overlay!) -->
+  <g id="layer-bg-dark">
+    <rect width="1920" height="1080" fill="#05070D"/>
+    <rect width="1920" height="1080" fill="url(#tenunDiamond)" opacity="0.35"/>
+  </g>
+
+  <!-- LAYER 2: Outer Projection Frame Border (Ideal for Trim Paths animation) -->
+  <g id="layer-frame-border">
+    <rect x="44" y="44" width="1832" height="992" fill="none" stroke="url(#goldOrnament)" stroke-width="4"/>
+    <rect x="62" y="62" width="1796" height="956" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.65"/>
+
+    <!-- 4 Symmetrical Makassar Corner Ornaments -->
+    <use href="#corner-motif" transform="translate(44, 44)"/>
+    <use href="#corner-motif" transform="translate(1876, 44) scale(-1, 1)"/>
+    <use href="#corner-motif" transform="translate(44, 1036) scale(1, -1)"/>
+    <use href="#corner-motif" transform="translate(1876, 1036) scale(-1, -1)"/>
+  </g>
+
+  <!-- LAYER 3: Top & Bottom Heritage Crown Dividers -->
+  <g id="layer-top-bottom-dividers">
+    <!-- Top Center Crown Motif -->
+    <g id="top-crown" transform="translate(960, 74)">
+      <line x1="-420" y1="0" x2="-110" y2="0" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <line x1="110" y1="0" x2="420" y2="0" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <polygon points="0,-24 95,0 0,24 -95,0" fill="#7A1422" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <polygon points="0,-13 42,0 0,13 -42,0" fill="url(#goldOrnament)"/>
+      <circle cx="-130" cy="0" r="5" fill="#FFE699"/>
+      <circle cx="130" cy="0" r="5" fill="#FFE699"/>
+    </g>
+
+    <!-- Bottom Center Crown Motif -->
+    <g id="bottom-crown" transform="translate(960, 1006)">
+      <line x1="-420" y1="0" x2="-110" y2="0" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <line x1="110" y1="0" x2="420" y2="0" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <polygon points="0,-24 95,0 0,24 -95,0" fill="#7A1422" stroke="url(#goldOrnament)" stroke-width="3"/>
+      <polygon points="0,-13 42,0 0,13 -42,0" fill="url(#goldOrnament)"/>
+      <circle cx="-130" cy="0" r="5" fill="#FFE699"/>
+      <circle cx="130" cy="0" r="5" fill="#FFE699"/>
+    </g>
+  </g>
+
+  <!-- LAYER 4: Side Pillar Geometric Bands (Left & Right) -->
+  <g id="layer-side-bands">
+    <!-- Left Vertical Accent -->
+    <g transform="translate(92, 540)">
+      <line x1="0" y1="-220" x2="0" y2="220" stroke="#D4AF37" stroke-width="2" opacity="0.6"/>
+      <polygon points="0,-160 14,-140 0,-120 -14,-140" fill="#8C1D2C" stroke="#D4AF37" stroke-width="2"/>
+      <polygon points="0,-22 18,0 0,22 -18,0" fill="url(#goldOrnament)"/>
+      <polygon points="0,120 14,140 0,160 -14,140" fill="#8C1D2C" stroke="#D4AF37" stroke-width="2"/>
+    </g>
+
+    <!-- Right Vertical Accent -->
+    <g transform="translate(1828, 540)">
+      <line x1="0" y1="-220" x2="0" y2="220" stroke="#D4AF37" stroke-width="2" opacity="0.6"/>
+      <polygon points="0,-160 14,-140 0,-120 -14,-140" fill="#8C1D2C" stroke="#D4AF37" stroke-width="2"/>
+      <polygon points="0,-22 18,0 0,22 -18,0" fill="url(#goldOrnament)"/>
+      <polygon points="0,120 14,140 0,160 -14,140" fill="#8C1D2C" stroke="#D4AF37" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- LAYER 5: Center Transition Medallion / Wipe Element (Scale 0% -> 250% for Scene Transitions) -->
+  <g id="layer-transition-medallion" transform="translate(960, 540)">
+    <!-- Outer Rotating Octagon -->
+    <polygon points="0,-260 184,-184 260,0 184,184 0,260 -184,184 -260,0 -184,-184" fill="none" stroke="url(#goldOrnament)" stroke-width="3" opacity="0.75"/>
+    <!-- Inner Rotated Square -->
+    <polygon points="0,-210 210,0 0,210 -210,0" fill="#7A1422" fill-opacity="0.28" stroke="#F2C94C" stroke-width="2.5"/>
+    <!-- Center Horizontal Ribbon Band -->
+    <rect x="-360" y="-42" width="720" height="84" fill="url(#crimsonBand)" stroke="url(#goldOrnament)" stroke-width="3"/>
+    <polygon points="-360,-42 -395,0 -360,42" fill="url(#goldOrnament)"/>
+    <polygon points="360,-42 395,0 360,42" fill="url(#goldOrnament)"/>
+
+    <!-- Subtle Geometric Center Emblem -->
+    <polygon points="0,-24 24,0 0,24 -24,0" fill="url(#goldOrnament)"/>
+    <polygon points="0,-12 12,0 0,12 -12,0" fill="#05070D"/>
+    <line x1="-290" y1="0" x2="-48" y2="0" stroke="#FFE699" stroke-width="2" opacity="0.8"/>
+    <line x1="48" y1="0" x2="290" y2="0" stroke="#FFE699" stroke-width="2" opacity="0.8"/>
+  </g>
+</svg>

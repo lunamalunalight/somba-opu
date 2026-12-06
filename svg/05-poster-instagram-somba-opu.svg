@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Somba Opu - Instagram Reels &amp; Story Cover Poster (Gissera &amp; User Palette 9:16)</title>
+  <defs>
+    <style>
+      @font-face {
+        font-family: 'Gissera';
+        src: url('../fonts/Gissera.otf') format('opentype'),
+             url('../fonts/Gissera.ttf') format('truetype');
+      }
+      .gissera { font-family: 'Gissera', Georgia, serif; }
+    </style>
+
+    <linearGradient id="igBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7D1329"/>
+      <stop offset="48%" stop-color="#310812"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+
+    <radialGradient id="igHalo" cx="50%" cy="44%" r="45%">
+      <stop offset="0%" stop-color="#F3DEC0" stop-opacity="0.48"/>
+      <stop offset="42%" stop-color="#C59553" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#310812" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="igGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3DEC0"/>
+      <stop offset="55%" stop-color="#C59553"/>
+      <stop offset="100%" stop-color="#8F6732"/>
+    </linearGradient>
+
+    <!-- Diagonal Lattice Pattern (Inspired by Reference Image 2) -->
+    <pattern id="diagLattice" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0 H90 M0 0 V90" stroke="#C59553" stroke-width="1.4" opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- LAYER 1: Burgundy-to-Black Backdrop + Diagonal Grid & Silk Waves -->
+  <g id="layer-ig-bg">
+    <rect width="1080" height="1920" fill="url(#igBg)"/>
+    <!-- Left Diagonal Lattice Overlay -->
+    <polygon points="0,0 560,0 240,1920 0,1920" fill="url(#diagLattice)"/>
+    <!-- Bold Diagonal Crimson Slashes -->
+    <polygon points="840,0 910,0 440,1920 370,1920" fill="#7D1329" opacity="0.48"/>
+    <polygon points="1010,0 1050,0 590,1920 550,1920" fill="#7D1329" opacity="0.32"/>
+    <!-- Delicate Flowing Silk Lines -->
+    <path d="M0,320 Q270,275 540,320 T1080,320" fill="none" stroke="#F3DEC0" stroke-width="2" opacity="0.35"/>
+    <path d="M0,560 Q270,605 540,560 T1080,560" fill="none" stroke="#F3DEC0" stroke-width="2" opacity="0.3"/>
+    <path d="M0,980 Q270,935 540,980 T1080,980" fill="none" stroke="#F3DEC0" stroke-width="2" opacity="0.35"/>
+    <path d="M0,1420 Q270,1465 540,1420 T1080,1420" fill="none" stroke="#F3DEC0" stroke-width="2" opacity="0.28"/>
+    <!-- Warm Radiant Backlight Halo -->
+    <rect width="1080" height="1920" fill="url(#igHalo)"/>
+  </g>
+
+  <!-- LAYER 2: Top Event Badge -->
+  <g id="layer-ig-header" text-anchor="middle">
+    <rect x="295" y="210" width="490" height="58" fill="#7D1329" stroke="#C59553" stroke-width="2"/>
+    <text x="540" y="248" fill="#FFF6E8" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="6">PROJECTION MAPPING</text>
+  </g>
+
+  <!-- LAYER 3: Hero Composition (Sunburst Halo + Pinisi & Benteng Silhouette) -->
+  <g id="layer-ig-hero-art" transform="translate(540, 815)">
+    <circle cx="0" cy="-50" r="325" fill="none" stroke="#C59553" stroke-width="2" stroke-dasharray="14 10" opacity="0.6"/>
+    <circle cx="0" cy="-50" r="250" fill="#310812" fill-opacity="0.62" stroke="url(#igGold)" stroke-width="3.5"/>
+
+    <!-- Minimal Pinisi Silhouette -->
+    <g transform="translate(0, -95) scale(0.54)">
+      <line x1="40" y1="150" x2="40" y2="-220" stroke="#C59553" stroke-width="8"/>
+      <line x1="-110" y1="150" x2="-110" y2="-170" stroke="#C59553" stroke-width="7"/>
+      <polygon points="52,-200 265,65 165,75" fill="#C59553" opacity="0.92"/>
+      <path d="M30,-170 Q-30,-100 -65,10 L-55,95 L30,90 Z" fill="#7D1329" stroke="#C59553" stroke-width="4"/>
+      <path d="M-120,-130 Q-180,-70 -205,25 L-190,95 L-120,90 Z" fill="#C59553" opacity="0.88"/>
+      <path d="M-220,105 L210,105 Q185,155 130,175 L-160,175 Q-205,155 -220,105 Z" fill="#310812" stroke="#C59553" stroke-width="6"/>
+    </g>
+
+    <!-- Stylized Fortress Arch Base -->
+    <g transform="translate(0, 75)">
+      <polygon points="-180,5 180,5 195,195 -195,195" fill="#310812" stroke="#C59553" stroke-width="3.5"/>
+      <polygon points="-135,5 0,-58 135,5" fill="#7D1329" stroke="#C59553" stroke-width="3"/>
+      <path d="M-88,195 L-88,92 A88,88 0 0,1 88,92 L88,195 Z" fill="#000000" stroke="#C59553" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- LAYER 4: Signature Burgundy Title Banner in Gissera Font (Reference Image 2 Style) -->
+  <g id="layer-ig-typography" text-anchor="middle">
+    <text x="540" y="1185" fill="#F3DEC0" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="10">THE FORTRESS OF GOWA</text>
+
+    <!-- Burgundy Title Bar -->
+    <rect x="120" y="1220" width="840" height="140" fill="#7D1329"/>
+    <rect x="120" y="1220" width="10" height="140" fill="#C59553"/>
+    <rect x="120" y="1356" width="840" height="4" fill="#C59553"/>
+    <text x="540" y="1325" class="gissera" fill="#FFF6E8" font-size="112" letter-spacing="6">SOMBA OPU</text>
+
+    <text x="540" y="1430" fill="#F3DEC0" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="500" letter-spacing="5">CAHAYA SEJARAH MAKASSAR</text>
+    <text x="540" y="1510" fill="#C59553" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="5">MAKASSAR • SULAWESI SELATAN</text>
+  </g>
+
+  <!-- LAYER 5: Signature Wavy Burgundy & Antique-Gold Bottom Ribbon (Reference Image 2 Style) -->
+  <g id="layer-ig-bottom-ribbon">
+    <path d="M0,1680 Q270,1630 540,1680 T1080,1640 L1080,1920 L0,1920 Z" fill="#7D1329"/>
+    <path d="M0,1725 Q270,1765 540,1720 T1080,1735 L1080,1920 L0,1920 Z" fill="#310812"/>
+    <path d="M0,1720 Q270,1760 540,1715 T1080,1730" fill="none" stroke="#C59553" stroke-width="4"/>
+    <path d="M0,1835 Q340,1800 680,1835 T1080,1815 L1080,1920 L0,1920 Z" fill="#C59553"/>
+  </g>
+</svg>

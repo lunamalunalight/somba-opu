@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Transaksi Rempah-Rempah di Laut Makassar - Projection Mapping Scene (16:9)</title>
+  <defs>
+    <linearGradient id="seaTradeSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04070F"/>
+      <stop offset="58%" stop-color="#0B152C"/>
+      <stop offset="100%" stop-color="#1E1020"/>
+    </linearGradient>
+
+    <radialGradient id="tradeCenterGlow" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#8C1D2C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#04070F" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="trGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7214"/>
+    </linearGradient>
+
+    <linearGradient id="trCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A82032"/>
+      <stop offset="100%" stop-color="#4A0B14"/>
+    </linearGradient>
+
+    <!-- Stylized Star Anise / Clove Spice Emblem -->
+    <g id="spice-emblem">
+      <polygon points="0,-24 6,-6 24,0 6,6 0,24 -6,6 -24,0 -6,-6" fill="url(#trGold)"/>
+      <circle cx="0" cy="0" r="6" fill="#7A1422"/>
+    </g>
+  </defs>
+
+  <!-- LAYER 1: Maritime Night Sky -->
+  <g id="layer-bg-sea-sky">
+    <rect width="1920" height="1080" fill="url(#seaTradeSky)"/>
+    <rect width="1920" height="1080" fill="url(#tradeCenterGlow)"/>
+  </g>
+
+  <!-- LAYER 2: Maritime Trade Route Arc & Floating Spice/Gold Exchange -->
+  <g id="layer-spice-exchange">
+    <!-- Glowing Trade Arc connecting the two ships -->
+    <path d="M540,620 Q960,260 1380,620" fill="none" stroke="url(#trGold)" stroke-width="3.5" stroke-dasharray="14 10" opacity="0.85"/>
+    <path d="M580,650 Q960,330 1340,650" fill="none" stroke="#F2C94C" stroke-width="2" opacity="0.45"/>
+
+    <!-- Spice & Gold Coins along the Exchange Arc -->
+    <use href="#spice-emblem" transform="translate(960, 440) scale(1.4)"/>
+    <use href="#spice-emblem" transform="translate(760, 490) scale(0.95)"/>
+    <use href="#spice-emblem" transform="translate(1160, 490) scale(0.95)"/>
+
+    <!-- Gold Trade Coins -->
+    <circle cx="855" cy="452" r="14" fill="url(#trGold)" stroke="#FFF2C2" stroke-width="2"/>
+    <circle cx="1065" cy="452" r="14" fill="url(#trGold)" stroke="#FFF2C2" stroke-width="2"/>
+    <circle cx="670" cy="542" r="10" fill="#FFE699" opacity="0.85"/>
+    <circle cx="1250" cy="542" r="10" fill="#FFE699" opacity="0.85"/>
+  </g>
+
+  <!-- LAYER 3: Back Sea Wave -->
+  <g id="layer-waves-back">
+    <path d="M0,765 Q160,730 320,765 T640,765 T960,765 T1280,765 T1600,765 T1920,765 L1920,1080 L0,1080 Z" fill="#101B36"/>
+    <path d="M0,765 Q160,730 320,765 T640,765 T960,765 T1280,765 T1600,765 T1920,765" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <!-- LAYER 4: Left Ship (Makassar Padewakang / Pinisi Carrying Spices) -->
+  <g id="layer-ship-left" transform="translate(470, 755)">
+    <!-- Mast & Sails -->
+    <line x1="25" y1="-45" x2="25" y2="-395" stroke="#D4AF37" stroke-width="7"/>
+    <line x1="-110" y1="-45" x2="-110" y2="-325" stroke="#D4AF37" stroke-width="6"/>
+    <polygon points="35,-370 215,-95 135,-85" fill="url(#trGold)"/>
+    <path d="M15,-340 Q-50,-265 -80,-155 L-68,-80 L15,-88 Z" fill="url(#trCrimson)" stroke="#F2C94C" stroke-width="2.5"/>
+    <path d="M-120,-290 Q-180,-225 -200,-135 L-185,-80 L-120,-85 Z" fill="url(#trGold)" opacity="0.9"/>
+    <!-- Spice Crates on Deck -->
+    <rect x="65" y="-82" width="48" height="36" fill="#7A1422" stroke="#F2C94C" stroke-width="2"/>
+    <rect x="120" y="-76" width="42" height="30" fill="#5C121D" stroke="#F2C94C" stroke-width="2"/>
+    <!-- Hull -->
+    <path d="M-230,-46 L215,-46 Q185,15 130,40 L-165,40 Q-215,15 -230,-46 Z" fill="url(#trCrimson)" stroke="url(#trGold)" stroke-width="4"/>
+    <line x1="-215" y1="-22" x2="200" y2="-22" stroke="#F2C94C" stroke-width="3.5"/>
+  </g>
+
+  <!-- LAYER 5: Right Ship (Foreign / Nusantara Trading Vessel) -->
+  <g id="layer-ship-right" transform="translate(1450, 755) scale(-1, 1)">
+    <!-- Mast & Square/Lateen Sails -->
+    <line x1="15" y1="-45" x2="15" y2="-390" stroke="#D4AF37" stroke-width="7"/>
+    <line x1="-120" y1="-45" x2="-120" y2="-315" stroke="#D4AF37" stroke-width="6"/>
+    <path d="M25,-355 Q125,-280 145,-145 L25,-125 Z" fill="url(#trGold)" opacity="0.92"/>
+    <path d="M5,-325 Q-65,-250 -90,-135 L5,-115 Z" fill="#1C2C52" stroke="#F2C94C" stroke-width="2.5"/>
+    <polygon points="-128,-295 -205,-145 -128,-130" fill="url(#trCrimson)" stroke="#D4AF37" stroke-width="2"/>
+    <!-- Cargo Chests -->
+    <rect x="60" y="-80" width="52" height="34" fill="#1C2C52" stroke="#F2C94C" stroke-width="2"/>
+    <!-- Hull -->
+    <path d="M-235,-46 L215,-46 Q185,18 135,40 L-170,40 Q-215,15 -235,-46 Z" fill="#162342" stroke="url(#trGold)" stroke-width="4"/>
+    <line x1="-220" y1="-22" x2="200" y2="-22" stroke="#F2C94C" stroke-width="3.5"/>
+  </g>
+
+  <!-- LAYER 6: Center Transfer Sampan (Perahu Kecil Pengantar Rempah) -->
+  <g id="layer-sampan" transform="translate(960, 815)">
+    <path d="M-95,-16 L95,-16 Q72,18 45,24 L-45,24 Q-72,18 -95,-16 Z" fill="#7A1422" stroke="url(#trGold)" stroke-width="3"/>
+    <!-- Spice Sacks in Sampan -->
+    <circle cx="-20" cy="-24" r="16" fill="#D4AF37"/>
+    <circle cx="8" cy="-28" r="18" fill="#FFE699"/>
+    <circle cx="34" cy="-22" r="14" fill="#D4AF37"/>
+  </g>
+
+  <!-- LAYER 7: Foreground Parallax Waves -->
+  <g id="layer-waves-front">
+    <path d="M0,860 Q160,818 320,860 T640,860 T960,860 T1280,860 T1600,860 T1920,860 L1920,1080 L0,1080 Z" fill="#1C1022"/>
+    <path d="M0,860 Q160,818 320,860 T640,860 T960,860 T1280,860 T1600,860 T1920,860" fill="none" stroke="url(#trGold)" stroke-width="4"/>
+  </g>
+</svg>

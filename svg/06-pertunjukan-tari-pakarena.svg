@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Pertunjukan Tari Pakarena &amp; Musik Ganrang - Projection Mapping Scene (16:9)</title>
+  <defs>
+    <linearGradient id="pkBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04070F"/>
+      <stop offset="55%" stop-color="#110E24"/>
+      <stop offset="100%" stop-color="#220A16"/>
+    </linearGradient>
+
+    <radialGradient id="pkStageGlow" cx="50%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#F2C94C" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#8C1D2C" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#04070F" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="pkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7214"/>
+    </linearGradient>
+
+    <linearGradient id="pkCrimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B02236"/>
+      <stop offset="100%" stop-color="#4A0B14"/>
+    </linearGradient>
+
+    <!-- Reusable Pakarena Fan (Kipas Tradisional) -->
+    <g id="pakarena-fan">
+      <path d="M0,0 L-58,-72 A92,92 0 0,1 58,-72 Z" fill="url(#pkGold)" opacity="0.92"/>
+      <path d="M0,0 L-46,-60 A74,74 0 0,1 46,-60 Z" fill="#8C1D2C" opacity="0.55"/>
+      <line x1="0" y1="0" x2="-36" y2="-78" stroke="#FFF2C2" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="0" y2="-86" stroke="#FFF2C2" stroke-width="1.5"/>
+      <line x1="0" y1="0" x2="36" y2="-78" stroke="#FFF2C2" stroke-width="1.5"/>
+    </g>
+
+    <!-- Reusable Pakarena Dancer Silhouette (Baju Bodo & Kipas) -->
+    <g id="pakarena-dancer">
+      <!-- Baju Bodo Flowing Sleeves -->
+      <path d="M-78,-215 Q-115,-145 -68,-115 L68,-115 Q115,-145 78,-215 Z" fill="url(#pkCrimson)" stroke="url(#pkGold)" stroke-width="3"/>
+      <!-- Sarong Sutera (Lipa Sabbe) -->
+      <polygon points="-52,-120 52,-120 74,0 -74,0" fill="#0A1022" stroke="url(#pkGold)" stroke-width="3"/>
+      <!-- Geometric Tenun Stripes on Sarong -->
+      <line x1="-60" y1="-72" x2="60" y2="-72" stroke="#D4AF37" stroke-width="2" opacity="0.7"/>
+      <line x1="-66" y1="-36" x2="66" y2="-36" stroke="#D4AF37" stroke-width="2" opacity="0.7"/>
+      <!-- Head & Traditional Sanggul / Crown (Bando Emas) -->
+      <circle cx="0" cy="-255" r="28" fill="#0A1022" stroke="url(#pkGold)" stroke-width="2.5"/>
+      <path d="M-28,-274 Q0,-312 28,-274 L18,-268 Q0,-288 -18,-268 Z" fill="url(#pkGold)"/>
+      <circle cx="0" cy="-296" r="7" fill="#FFF2C2"/>
+      <!-- Arms & Fans -->
+      <use href="#pakarena-fan" transform="translate(-88, -195) rotate(-32)"/>
+      <use href="#pakarena-fan" transform="translate(88, -195) rotate(32)"/>
+    </g>
+  </defs>
+
+  <!-- LAYER 1: Stage Night Background -->
+  <g id="layer-bg-stage">
+    <rect width="1920" height="1080" fill="url(#pkBg)"/>
+    <rect width="1920" height="1080" fill="url(#pkStageGlow)"/>
+  </g>
+
+  <!-- LAYER 2: Sound Rhythm Waves (Ganrang Drum Pulse Rings) -->
+  <g id="layer-rhythm-rings" transform="translate(960, 520)">
+    <circle cx="0" cy="0" r="430" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.2"/>
+    <circle cx="0" cy="0" r="350" fill="none" stroke="#F2C94C" stroke-width="2" stroke-dasharray="16 14" opacity="0.38"/>
+    <circle cx="0" cy="0" r="265" fill="none" stroke="#D4AF37" stroke-width="2.5" opacity="0.55"/>
+    <circle cx="0" cy="0" r="190" fill="#7A1422" fill-opacity="0.35" stroke="url(#pkGold)" stroke-width="3"/>
+
+    <!-- Stage Light Cones -->
+    <polygon points="0,-520 -260,360 260,360" fill="#FFE699" opacity="0.05"/>
+    <polygon points="-480,-520 -680,360 -280,360" fill="#F2C94C" opacity="0.035"/>
+    <polygon points="480,-520 280,360 680,360" fill="#F2C94C" opacity="0.035"/>
+  </g>
+
+  <!-- LAYER 3: Three Pakarena Dancers (Center Lead + Left/Right Ensemble) -->
+  <g id="layer-pakarena-dancers">
+    <use href="#pakarena-dancer" id="dancer-left" transform="translate(610, 860) scale(0.88)"/>
+    <use href="#pakarena-dancer" id="dancer-right" transform="translate(1310, 860) scale(0.88)"/>
+    <use href="#pakarena-dancer" id="dancer-center" transform="translate(960, 880) scale(1.12)"/>
+  </g>
+
+  <!-- LAYER 4: Ganrang (Traditional Makassar Drummers) Left & Right -->
+  <g id="layer-ganrang-musicians">
+    <!-- Left Musician -->
+    <g id="ganrang-left" transform="translate(275, 860)">
+      <!-- Seated Drummer Silhouette -->
+      <circle cx="0" cy="-190" r="24" fill="#0A1022" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-22,-206 L22,-206 L30,-230 L-10,-220 Z" fill="#8C1D2C" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M-42,-160 L42,-160 L58,0 L-58,0 Z" fill="#0A1022" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Ganrang Drum -->
+      <g transform="translate(55, -75) rotate(-14)">
+        <rect x="-58" y="-28" width="116" height="56" rx="14" fill="url(#pkCrimson)" stroke="url(#pkGold)" stroke-width="3"/>
+        <line x1="-35" y1="-28" x2="-15" y2="28" stroke="#FFE699" stroke-width="2"/>
+        <line x1="-15" y1="-28" x2="10" y2="28" stroke="#FFE699" stroke-width="2"/>
+        <line x1="10" y1="-28" x2="35" y2="28" stroke="#FFE699" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- Right Musician (Mirrored) -->
+    <g id="ganrang-right" transform="translate(1645, 860) scale(-1, 1)">
+      <circle cx="0" cy="-190" r="24" fill="#0A1022" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-22,-206 L22,-206 L30,-230 L-10,-220 Z" fill="#8C1D2C" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M-42,-160 L42,-160 L58,0 L-58,0 Z" fill="#0A1022" stroke="#D4AF37" stroke-width="2"/>
+      <g transform="translate(55, -75) rotate(-14)">
+        <rect x="-58" y="-28" width="116" height="56" rx="14" fill="url(#pkCrimson)" stroke="url(#pkGold)" stroke-width="3"/>
+        <line x1="-35" y1="-28" x2="-15" y2="28" stroke="#FFE699" stroke-width="2"/>
+        <line x1="-15" y1="-28" x2="10" y2="28" stroke="#FFE699" stroke-width="2"/>
+        <line x1="10" y1="-28" x2="35" y2="28" stroke="#FFE699" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- LAYER 5: Cultural Stage Platform -->
+  <g id="layer-stage-floor">
+    <rect x="0" y="860" width="1920" height="220" fill="#060912"/>
+    <ellipse cx="960" cy="875" rx="540" ry="38" fill="#7A1422" opacity="0.5" stroke="url(#pkGold)" stroke-width="3"/>
+    <line x1="0" y1="860" x2="1920" y2="860" stroke="#D4AF37" stroke-width="3" opacity="0.7"/>
+  </g>
+</svg>

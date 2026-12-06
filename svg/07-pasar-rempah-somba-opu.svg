@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Pasar Tradisional &amp; Niaga Rempah Somba Opu - Projection Mapping Scene (16:9)</title>
+  <defs>
+    <linearGradient id="mktBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="60%" stop-color="#141126"/>
+      <stop offset="100%" stop-color="#241016"/>
+    </linearGradient>
+
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="mktGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7214"/>
+    </linearGradient>
+
+    <linearGradient id="mktRoof" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E1B2E"/>
+      <stop offset="100%" stop-color="#4A0B14"/>
+    </linearGradient>
+
+    <!-- Reusable Hanging Market Lantern -->
+    <g id="market-lantern">
+      <line x1="0" y1="0" x2="0" y2="42" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="0" cy="64" r="68" fill="url(#lanternGlow)"/>
+      <polygon points="-16,42 16,42 22,66 12,86 -12,86 -22,66" fill="#FFE699" stroke="#D4AF37" stroke-width="2.5"/>
+      <rect x="-14" y="38" width="28" height="6" rx="2" fill="#7A1422"/>
+      <rect x="-10" y="86" width="20" height="5" rx="2" fill="#7A1422"/>
+    </g>
+
+    <!-- Reusable Spice Sack (Karung Rempah) -->
+    <g id="spice-sack">
+      <path d="M-36,0 Q-44,-46 -22,-68 L22,-68 Q44,-46 36,0 Z" fill="#5C121D" stroke="#D4AF37" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-68" rx="22" ry="8" fill="#D4AF37"/>
+      <path d="M-16,-70 Q0,-86 16,-70" fill="#FFE699" opacity="0.9"/>
+    </g>
+  </defs>
+
+  <!-- LAYER 1: Market Evening Sky -->
+  <g id="layer-bg-market">
+    <rect width="1920" height="1080" fill="url(#mktBg)"/>
+  </g>
+
+  <!-- LAYER 2: Hanging Festive Lantern String (Animate gentle sway) -->
+  <g id="layer-lanterns">
+    <path d="M0,180 Q480,265 960,210 T1920,180" fill="none" stroke="#D4AF37" stroke-width="2.5" opacity="0.7"/>
+    <use href="#market-lantern" transform="translate(260, 215)"/>
+    <use href="#market-lantern" transform="translate(560, 238)"/>
+    <use href="#market-lantern" transform="translate(960, 210)"/>
+    <use href="#market-lantern" transform="translate(1360, 238)"/>
+    <use href="#market-lantern" transform="translate(1660, 215)"/>
+  </g>
+
+  <!-- LAYER 3: Traditional Makassar Market Stalls (Left & Right) -->
+  <g id="layer-market-stalls">
+    <!-- Left Stall (Rempah & Kain Sutera) -->
+    <g id="stall-left" transform="translate(110, 420)">
+      <!-- Wooden Pillars -->
+      <rect x="40" y="95" width="16" height="345" fill="#1C253D" stroke="#D4AF37" stroke-width="2"/>
+      <rect x="460" y="95" width="16" height="345" fill="#1C253D" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Traditional Slanted Roof -->
+      <polygon points="0,105 258,0 516,105" fill="url(#mktRoof)" stroke="url(#mktGold)" stroke-width="3.5"/>
+      <line x1="258" y1="0" x2="258" y2="105" stroke="#D4AF37" stroke-width="2" opacity="0.5"/>
+      <!-- Market Counter -->
+      <rect x="30" y="315" width="456" height="125" fill="#2A0B14" stroke="#D4AF37" stroke-width="3"/>
+      <line x1="30" y1="342" x2="486" y2="342" stroke="#F2C94C" stroke-width="2"/>
+      <!-- Spice Sacks on Counter -->
+      <use href="#spice-sack" transform="translate(120, 315) scale(0.95)"/>
+      <use href="#spice-sack" transform="translate(220, 315) scale(1.08)"/>
+      <use href="#spice-sack" transform="translate(320, 315) scale(0.9)"/>
+      <use href="#spice-sack" transform="translate(410, 315) scale(0.85)"/>
+    </g>
+
+    <!-- Right Stall (Keramik & Rempah Nusantara) -->
+    <g id="stall-right" transform="translate(1294, 420)">
+      <rect x="40" y="95" width="16" height="345" fill="#1C253D" stroke="#D4AF37" stroke-width="2"/>
+      <rect x="460" y="95" width="16" height="345" fill="#1C253D" stroke="#D4AF37" stroke-width="2"/>
+      <polygon points="0,105 258,0 516,105" fill="url(#mktRoof)" stroke="url(#mktGold)" stroke-width="3.5"/>
+      <line x1="258" y1="0" x2="258" y2="105" stroke="#D4AF37" stroke-width="2" opacity="0.5"/>
+      <rect x="30" y="315" width="456" height="125" fill="#2A0B14" stroke="#D4AF37" stroke-width="3"/>
+      <line x1="30" y1="342" x2="486" y2="342" stroke="#F2C94C" stroke-width="2"/>
+      <!-- Porcelain Jars & Spice Bowls -->
+      <ellipse cx="120" cy="282" rx="34" ry="38" fill="#182647" stroke="url(#mktGold)" stroke-width="3"/>
+      <rect x="104" y="236" width="32" height="14" fill="#D4AF37"/>
+      <ellipse cx="220" cy="288" rx="28" ry="32" fill="#8C1D2C" stroke="url(#mktGold)" stroke-width="2.5"/>
+      <use href="#spice-sack" transform="translate(335, 315) scale(1.0)"/>
+      <use href="#spice-sack" transform="translate(420, 315) scale(0.88)"/>
+    </g>
+  </g>
+
+  <!-- LAYER 4: Center Trade Balance Scale (Timbangan Rempah & Emas) -->
+  <g id="layer-trade-scale" transform="translate(960, 520)">
+    <circle cx="0" cy="-20" r="185" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="10 10" opacity="0.45"/>
+    <!-- Stand -->
+    <line x1="0" y1="-140" x2="0" y2="140" stroke="url(#mktGold)" stroke-width="6"/>
+    <polygon points="-55,140 55,140 35,120 -35,120" fill="url(#mktGold)"/>
+    <!-- Balance Beam (Animate tilt gently) -->
+    <g id="scale-beam" transform="translate(0, -110)">
+      <line x1="-130" y1="0" x2="130" y2="0" stroke="url(#mktGold)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="12" fill="#FFE699"/>
+      <!-- Left Pan (Spices) -->
+      <line x1="-120" y1="0" x2="-150" y2="95" stroke="#D4AF37" stroke-width="2"/>
+      <line x1="-120" y1="0" x2="-90" y2="95" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-160,95 Q-120,126 -80,95 Z" fill="#8C1D2C" stroke="#F2C94C" stroke-width="2.5"/>
+      <!-- Right Pan (Gold Coins) -->
+      <line x1="120" y1="0" x2="90" y2="95" stroke="#D4AF37" stroke-width="2"/>
+      <line x1="120" y1="0" x2="150" y2="95" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M80,95 Q120,126 160,95 Z" fill="url(#mktGold)" stroke="#FFF2C2" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- LAYER 5: Silhouettes of Merchants & Townsfolk Trading -->
+  <g id="layer-traders">
+    <!-- Merchant Left -->
+    <g transform="translate(760, 860)">
+      <circle cx="0" cy="-235" r="24" fill="#090E1D" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-20,-252 L22,-252 L28,-274 L-12,-266 Z" fill="#7A1422" stroke="#D4AF37" stroke-width="1.5"/>
+      <path d="M-40,-205 L40,-205 L56,-95 L38,0 L-38,0 L-52,-95 Z" fill="#090E1D" stroke="#D4AF37" stroke-width="2"/>
+    </g>
+    <!-- Merchant Right -->
+    <g transform="translate(1160, 860)">
+      <circle cx="0" cy="-235" r="24" fill="#090E1D" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-26,-250 Q0,-278 26,-250 Z" fill="url(#mktGold)"/>
+      <path d="M-40,-205 L40,-205 L56,-95 L38,0 L-38,0 L-52,-95 Z" fill="#090E1D" stroke="#D4AF37" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- LAYER 6: Market Courtyard Ground -->
+  <g id="layer-market-ground">
+    <rect x="0" y="860" width="1920" height="220" fill="#060912"/>
+    <line x1="0" y1="860" x2="1920" y2="860" stroke="url(#mktGold)" stroke-width="3.5"/>
+  </g>
+</svg>

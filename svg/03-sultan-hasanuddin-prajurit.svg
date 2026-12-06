@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Sultan Hasanuddin &amp; Prajurit Gowa - Projection Mapping Character Scene (16:9)</title>
+  <defs>
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04070F"/>
+      <stop offset="65%" stop-color="#0D1224"/>
+      <stop offset="100%" stop-color="#1E0B14"/>
+    </linearGradient>
+
+    <radialGradient id="heroAura" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#F2C94C" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#8C1D2C" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#04070F" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7214"/>
+    </linearGradient>
+
+    <linearGradient id="crimsonCape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A82032"/>
+      <stop offset="100%" stop-color="#4A0B14"/>
+    </linearGradient>
+
+    <linearGradient id="silhouetteDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#121A30"/>
+      <stop offset="100%" stop-color="#060912"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LAYER 1: Background & Dramatic Aura -->
+  <g id="layer-bg-aura">
+    <rect width="1920" height="1080" fill="url(#stageBg)"/>
+    <rect width="1920" height="1080" fill="url(#heroAura)"/>
+  </g>
+
+  <!-- LAYER 2: Emblematic Sunburst / "Ayam Jantan dari Timur" Geometric Halo -->
+  <g id="layer-hero-halo" transform="translate(960, 490)">
+    <!-- Rotating Outer Mandala Ring -->
+    <circle cx="0" cy="0" r="320" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="18 14" opacity="0.4"/>
+    <circle cx="0" cy="0" r="275" fill="none" stroke="#F2C94C" stroke-width="3" opacity="0.65"/>
+    <!-- Geometric Sun Disk -->
+    <circle cx="0" cy="0" r="225" fill="#7A1422" opacity="0.55"/>
+    <circle cx="0" cy="0" r="225" fill="none" stroke="url(#goldFill)" stroke-width="4"/>
+
+    <!-- Minimal Geometric Sun Rays (8 Cardinal Points) -->
+    <g id="sun-rays" fill="url(#goldFill)" opacity="0.75">
+      <polygon points="0,-355 12,-285 -12,-285"/>
+      <polygon points="0,355 12,285 -12,285"/>
+      <polygon points="355,0 285,12 285,-12"/>
+      <polygon points="-355,0 -285,12 -285,-12"/>
+      <polygon points="250,-250 192,-208 208,-192"/>
+      <polygon points="-250,-250 -192,-208 -208,-192"/>
+      <polygon points="250,250 192,208 208,192"/>
+      <polygon points="-250,250 -192,208 -208,192"/>
+    </g>
+  </g>
+
+  <!-- LAYER 3: Gowa Warriors Formation (Left & Right Silhouettes) -->
+  <g id="layer-warriors-left">
+    <!-- Warrior L1 (Far Left) -->
+    <g id="warrior-l1" transform="translate(330, 860)">
+      <!-- Spear -->
+      <line x1="78" y1="0" x2="108" y2="-420" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="108,-455 119,-415 97,-415" fill="#FFE699"/>
+      <!-- Passapu Headband Silhouette -->
+      <path d="M-24,-295 L26,-295 L38,-335 L-6,-320 L-28,-332 Z" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Head & Torso -->
+      <circle cx="0" cy="-275" r="24" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-48,-240 L48,-240 L64,-120 L40,0 L-40,0 L-62,-120 Z" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Sarong Sash -->
+      <polygon points="-50,-135 52,-135 46,-75 -46,-75" fill="#7A1422" opacity="0.85"/>
+    </g>
+
+    <!-- Warrior L2 (Inner Left) -->
+    <g id="warrior-l2" transform="translate(560, 860)">
+      <!-- Spear -->
+      <line x1="82" y1="0" x2="112" y2="-450" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="112,-485 123,-445 101,-445" fill="#FFE699"/>
+      <!-- Passapu -->
+      <path d="M-26,-315 L28,-315 L42,-358 L-6,-340 L-30,-352 Z" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Head & Body -->
+      <circle cx="0" cy="-292" r="26" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-52,-255 L52,-255 L70,-125 L44,0 L-44,0 L-66,-125 Z" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <!-- Shield Accent -->
+      <ellipse cx="-55" cy="-165" rx="22" ry="62" fill="#5C121D" stroke="#D4AF37" stroke-width="3"/>
+      <polygon points="-55,-190 -43,-165 -55,-140 -67,-165" fill="#D4AF37"/>
+    </g>
+  </g>
+
+  <g id="layer-warriors-right">
+    <!-- Warrior R2 (Inner Right) -->
+    <g id="warrior-r2" transform="translate(1360, 860) scale(-1, 1)">
+      <line x1="82" y1="0" x2="112" y2="-450" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="112,-485 123,-445 101,-445" fill="#FFE699"/>
+      <path d="M-26,-315 L28,-315 L42,-358 L-6,-340 L-30,-352 Z" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="0" cy="-292" r="26" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-52,-255 L52,-255 L70,-125 L44,0 L-44,0 L-66,-125 Z" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <ellipse cx="-55" cy="-165" rx="22" ry="62" fill="#5C121D" stroke="#D4AF37" stroke-width="3"/>
+      <polygon points="-55,-190 -43,-165 -55,-140 -67,-165" fill="#D4AF37"/>
+    </g>
+
+    <!-- Warrior R1 (Far Right) -->
+    <g id="warrior-r1" transform="translate(1590, 860) scale(-1, 1)">
+      <line x1="78" y1="0" x2="108" y2="-420" stroke="#D4AF37" stroke-width="5"/>
+      <polygon points="108,-455 119,-415 97,-415" fill="#FFE699"/>
+      <path d="M-24,-295 L26,-295 L38,-335 L-6,-320 L-28,-332 Z" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
+      <circle cx="0" cy="-275" r="24" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M-48,-240 L48,-240 L64,-120 L40,0 L-40,0 L-62,-120 Z" fill="url(#silhouetteDark)" stroke="#D4AF37" stroke-width="2"/>
+      <polygon points="-50,-135 52,-135 46,-75 -46,-75" fill="#7A1422" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- LAYER 4: Sultan Hasanuddin Hero Silhouette (Center) -->
+  <g id="layer-sultan-hasanuddin" transform="translate(960, 880)">
+    <!-- Flowing Royal Cape / Selendang -->
+    <path d="M-90,-365 Q-190,-220 -225,-25 L-95,-25 L-65,-340 Z" fill="url(#crimsonCape)" stroke="#D4AF37" stroke-width="2.5"/>
+    <path d="M90,-365 Q175,-230 205,-25 L95,-25 L65,-340 Z" fill="url(#crimsonCape)" stroke="#D4AF37" stroke-width="2.5"/>
+
+    <!-- Royal Spear / Panji Gowa -->
+    <g id="sultan-spear">
+      <line x1="125" y1="0" x2="175" y2="-610" stroke="url(#goldFill)" stroke-width="8" stroke-linecap="round"/>
+      <polygon points="178,-665 196,-602 158,-605" fill="#FFF0B8"/>
+      <!-- Royal Crimson Pennant Flag -->
+      <path d="M170,-585 Q245,-565 295,-595 L270,-540 Q220,-525 166,-535 Z" fill="#A82032" stroke="#F2C94C" stroke-width="2"/>
+    </g>
+
+    <!-- Iconic Makassar Passapu (Royal Headgear) -->
+    <g id="sultan-passapu">
+      <path d="M-42,-445 L42,-445 L72,-515 L10,-485 L-20,-525 L-58,-480 Z" fill="url(#crimsonCape)" stroke="url(#goldFill)" stroke-width="4"/>
+      <polygon points="0,-498 14,-472 0,-455 -14,-472" fill="url(#goldFill)"/>
+    </g>
+
+    <!-- Head & Shoulders -->
+    <circle cx="0" cy="-412" r="38" fill="#080D1B" stroke="url(#goldFill)" stroke-width="3.5"/>
+    <!-- Jas Tutup / Royal Tunic Silhouette -->
+    <path d="M-88,-365 L88,-365 L112,-180 L84,0 L-84,0 L-112,-180 Z" fill="#080D1B" stroke="url(#goldFill)" stroke-width="4"/>
+
+    <!-- Gold Royal Sash & Badik Emblem at Waist -->
+    <polygon points="-96,-195 96,-195 88,-125 -88,-125" fill="url(#crimsonCape)" stroke="#F2C94C" stroke-width="2.5"/>
+    <line x1="-68" y1="-365" x2="0" y2="-195" stroke="url(#goldFill)" stroke-width="5"/>
+    <line x1="68" y1="-365" x2="0" y2="-195" stroke="url(#goldFill)" stroke-width="5"/>
+
+    <!-- Traditional Badik (Makassar Dagger) Tucked at Waist -->
+    <g id="sultan-badik" transform="translate(-15, -162) rotate(-22)">
+      <path d="M-65,0 L65,0 L85,12 L-55,14 Z" fill="url(#goldFill)"/>
+      <path d="M-65,0 Q-85,-14 -72,-28 L-52,-12 Z" fill="#FFE699"/>
+    </g>
+  </g>
+
+  <!-- LAYER 5: Geometric Podium / Stage Base -->
+  <g id="layer-stage-base">
+    <polygon points="180,860 1740,860 1920,1080 0,1080" fill="#060912"/>
+    <rect x="640" y="860" width="640" height="24" fill="url(#goldFill)"/>
+    <polygon points="560,884 1360,884 1420,928 500,928" fill="#5C121D" stroke="#D4AF37" stroke-width="2"/>
+    <line x1="0" y1="860" x2="1920" y2="860" stroke="#D4AF37" stroke-width="3" opacity="0.7"/>
+  </g>
+</svg>
