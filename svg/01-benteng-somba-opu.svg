@@ -2,50 +2,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <title>Benteng Somba Opu - Projection Mapping Background (16:9)</title>
   <defs>
-    <!-- High-contrast Projection Mapping Gradients -->
+    <!-- High-contrast Somba Opu Burgundy-Black-Gold Gradients -->
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#04070F"/>
-      <stop offset="55%" stop-color="#0B1328"/>
-      <stop offset="100%" stop-color="#1A0E1B"/>
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="52%" stop-color="#22050C"/>
+      <stop offset="100%" stop-color="#310812"/>
     </linearGradient>
 
-    <radialGradient id="goldHalo" cx="50%" cy="44%" r="38%">
-      <stop offset="0%" stop-color="#F2C94C" stop-opacity="0.32"/>
-      <stop offset="45%" stop-color="#A31C2D" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#04070F" stop-opacity="0"/>
+    <radialGradient id="goldHalo" cx="50%" cy="44%" r="40%">
+      <stop offset="0%" stop-color="#F3DEC0" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#7D1329" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
 
     <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFE699"/>
-      <stop offset="50%" stop-color="#D4AF37"/>
-      <stop offset="100%" stop-color="#9E7618"/>
+      <stop offset="0%" stop-color="#FFF6E8"/>
+      <stop offset="45%" stop-color="#F3DEC0"/>
+      <stop offset="75%" stop-color="#C59553"/>
+      <stop offset="100%" stop-color="#8C6430"/>
     </linearGradient>
 
     <linearGradient id="crimsonWall" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8C1D2C"/>
-      <stop offset="100%" stop-color="#4A0D17"/>
+      <stop offset="0%" stop-color="#7D1329"/>
+      <stop offset="100%" stop-color="#310812"/>
     </linearGradient>
 
     <linearGradient id="crimsonDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#5C121D"/>
-      <stop offset="100%" stop-color="#28070D"/>
+      <stop offset="0%" stop-color="#540C1C"/>
+      <stop offset="100%" stop-color="#1E040A"/>
     </linearGradient>
 
     <linearGradient id="gateGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFE699"/>
-      <stop offset="45%" stop-color="#D4AF37"/>
-      <stop offset="100%" stop-color="#7A1422"/>
+      <stop offset="0%" stop-color="#FFF6E8"/>
+      <stop offset="45%" stop-color="#C59553"/>
+      <stop offset="100%" stop-color="#7D1329"/>
     </linearGradient>
 
     <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#12182B"/>
-      <stop offset="100%" stop-color="#05070D"/>
+      <stop offset="0%" stop-color="#24050D"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
 
     <!-- Subtle Geometric Brick Pattern -->
     <pattern id="brickPattern" width="80" height="40" patternUnits="userSpaceOnUse">
       <rect width="80" height="40" fill="none"/>
-      <path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#2B070E" stroke-width="2" opacity="0.45"/>
+      <path d="M0 0 H80 M0 20 H80 M40 0 V20 M0 20 V40 M80 20 V40" stroke="#1E040A" stroke-width="2" opacity="0.5"/>
     </pattern>
   </defs>
 
@@ -58,17 +59,17 @@
   <!-- LAYER 2: Celestial / Geometric Sun-Moon & Light Rays -->
   <g id="layer-celestial-rays">
     <!-- Concentric minimal rings for projection mapping pulse animation -->
-    <circle cx="960" cy="460" r="340" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.22"/>
-    <circle cx="960" cy="460" r="270" fill="none" stroke="#D4AF37" stroke-width="2" stroke-dasharray="14 10" opacity="0.35"/>
-    <circle cx="960" cy="460" r="200" fill="none" stroke="#F2C94C" stroke-width="2.5" opacity="0.5"/>
-    <circle cx="960" cy="460" r="145" fill="url(#goldAccent)" opacity="0.14"/>
+    <circle cx="960" cy="460" r="340" fill="none" stroke="#C59553" stroke-width="1.5" opacity="0.24"/>
+    <circle cx="960" cy="460" r="270" fill="none" stroke="#C59553" stroke-width="2" stroke-dasharray="14 10" opacity="0.38"/>
+    <circle cx="960" cy="460" r="200" fill="none" stroke="#F3DEC0" stroke-width="2.5" opacity="0.52"/>
+    <circle cx="960" cy="460" r="145" fill="url(#goldAccent)" opacity="0.16"/>
 
     <!-- Minimal Star Points -->
-    <g id="stars" fill="#FFE699">
-      <polygon points="240,140 244,152 256,156 244,160 240,172 236,160 224,156 236,152" opacity="0.8"/>
-      <polygon points="1680,170 1684,182 1696,186 1684,190 1680,202 1676,190 1664,186 1676,182" opacity="0.8"/>
-      <polygon points="460,230 463,238 471,241 463,244 460,252 457,244 449,241 457,238" opacity="0.6"/>
-      <polygon points="1460,250 1463,258 1471,261 1463,264 1460,272 1457,264 1449,261 1457,258" opacity="0.6"/>
+    <g id="stars" fill="#F3DEC0">
+      <polygon points="240,140 244,152 256,156 244,160 240,172 236,160 224,156 236,152" opacity="0.82"/>
+      <polygon points="1680,170 1684,182 1696,186 1684,190 1680,202 1676,190 1664,186 1676,182" opacity="0.82"/>
+      <polygon points="460,230 463,238 471,241 463,244 460,252 457,244 449,241 457,238" opacity="0.62"/>
+      <polygon points="1460,250 1463,258 1471,261 1463,264 1460,272 1457,264 1449,261 1457,258" opacity="0.62"/>
       <circle cx="320" cy="310" r="3" opacity="0.5"/>
       <circle cx="620" cy="150" r="2.5" opacity="0.7"/>
       <circle cx="1310" cy="135" r="2.5" opacity="0.7"/>
@@ -78,21 +79,21 @@
     </g>
 
     <!-- Geometric Searchlight Beams -->
-    <polygon points="960,460 520,0 700,0" fill="#F2C94C" opacity="0.04"/>
-    <polygon points="960,460 1220,0 1400,0" fill="#F2C94C" opacity="0.04"/>
+    <polygon points="960,460 520,0 700,0" fill="#F3DEC0" opacity="0.05"/>
+    <polygon points="960,460 1220,0 1400,0" fill="#F3DEC0" opacity="0.05"/>
   </g>
 
   <!-- LAYER 3: Distant Silhouettes (Traditional Roofs / Balla Lompoa Accents) -->
   <g id="layer-distant-roofs">
     <!-- Left Traditional Makassar Roof Silhouette -->
-    <polygon points="220,560 360,455 500,560" fill="#18223D"/>
-    <polygon points="245,560 360,475 475,560" fill="#0F172B"/>
-    <polyline points="220,560 360,455 500,560" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.45"/>
+    <polygon points="220,560 360,455 500,560" fill="#4A0B18"/>
+    <polygon points="245,560 360,475 475,560" fill="#2A060F"/>
+    <polyline points="220,560 360,455 500,560" fill="none" stroke="#C59553" stroke-width="2" opacity="0.55"/>
 
     <!-- Right Traditional Makassar Roof Silhouette -->
-    <polygon points="1420,560 1560,455 1700,560" fill="#18223D"/>
-    <polygon points="1445,560 1560,475 1675,560" fill="#0F172B"/>
-    <polyline points="1420,560 1560,455 1700,560" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.45"/>
+    <polygon points="1420,560 1560,455 1700,560" fill="#4A0B18"/>
+    <polygon points="1445,560 1560,475 1675,560" fill="#2A060F"/>
+    <polyline points="1420,560 1560,455 1700,560" fill="none" stroke="#C59553" stroke-width="2" opacity="0.55"/>
   </g>
 
   <!-- LAYER 4: Fortress Outer Walls (Left & Right Bastions) -->
@@ -104,7 +105,7 @@
     <path d="M0,540 L0,505 L80,505 L80,540 L150,540 L150,505 L230,505 L230,540 L300,540 L300,505 L380,505 L380,540 L450,540 L450,505 L530,505 L530,540 L600,540 L600,505 L680,505 L680,540 Z" fill="url(#crimsonWall)"/>
     <!-- Left Wall Gold Trim Line -->
     <line x1="0" y1="560" x2="730" y2="560" stroke="url(#goldAccent)" stroke-width="4"/>
-    <line x1="0" y1="840" x2="730" y2="840" stroke="#D4AF37" stroke-width="2" opacity="0.5"/>
+    <line x1="0" y1="840" x2="730" y2="840" stroke="#C59553" stroke-width="2" opacity="0.55"/>
 
     <!-- Main Right Wall -->
     <polygon points="1190,540 1920,540 1920,860 1190,860" fill="url(#crimsonWall)"/>
@@ -113,20 +114,20 @@
     <path d="M1240,540 L1240,505 L1320,505 L1320,540 L1390,540 L1390,505 L1470,505 L1470,540 L1540,540 L1540,505 L1620,505 L1620,540 L1690,540 L1690,505 L1770,505 L1770,540 L1840,540 L1840,505 L1920,505 L1920,540 Z" fill="url(#crimsonWall)"/>
     <!-- Right Wall Gold Trim Line -->
     <line x1="1190" y1="560" x2="1920" y2="560" stroke="url(#goldAccent)" stroke-width="4"/>
-    <line x1="1190" y1="840" x2="1920" y2="840" stroke="#D4AF37" stroke-width="2" opacity="0.5"/>
+    <line x1="1190" y1="840" x2="1920" y2="840" stroke="#C59553" stroke-width="2" opacity="0.55"/>
 
     <!-- Left Corner Bastion Tower -->
     <g id="bastion-left">
       <polygon points="0,460 190,460 220,860 0,860" fill="url(#crimsonDark)"/>
       <rect x="0" y="440" width="200" height="22" fill="url(#goldAccent)"/>
-      <rect x="65" y="590" width="24" height="75" rx="12" fill="#05070D" stroke="#D4AF37" stroke-width="2"/>
+      <rect x="65" y="590" width="24" height="75" rx="12" fill="#000000" stroke="#C59553" stroke-width="2"/>
     </g>
 
     <!-- Right Corner Bastion Tower -->
     <g id="bastion-right">
       <polygon points="1730,460 1920,460 1920,860 1700,860" fill="url(#crimsonDark)"/>
       <rect x="1720" y="440" width="200" height="22" fill="url(#goldAccent)"/>
-      <rect x="1831" y="590" width="24" height="75" rx="12" fill="#05070D" stroke="#D4AF37" stroke-width="2"/>
+      <rect x="1831" y="590" width="24" height="75" rx="12" fill="#000000" stroke="#C59553" stroke-width="2"/>
     </g>
   </g>
 
@@ -139,24 +140,24 @@
     <!-- Top Crown / Makassar Gable Accent -->
     <polygon points="695,410 1225,410 1210,382 710,382" fill="url(#goldAccent)"/>
     <polygon points="770,382 960,295 1150,382" fill="url(#crimsonWall)" stroke="url(#goldAccent)" stroke-width="4"/>
-    <polygon points="825,382 960,322 1095,382" fill="#0A1120" stroke="#D4AF37" stroke-width="2"/>
+    <polygon points="825,382 960,322 1095,382" fill="#1A0309" stroke="#C59553" stroke-width="2"/>
     <!-- Diamond Emblem in Gable -->
     <polygon points="960,338 982,360 960,382 938,360" fill="url(#goldAccent)"/>
 
     <!-- Side Pillars Flanking Gate -->
-    <rect x="745" y="435" width="46" height="425" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
-    <rect x="1129" y="435" width="46" height="425" fill="#7A1422" stroke="#D4AF37" stroke-width="2"/>
+    <rect x="745" y="435" width="46" height="425" fill="#7D1329" stroke="#C59553" stroke-width="2"/>
+    <rect x="1129" y="435" width="46" height="425" fill="#7D1329" stroke="#C59553" stroke-width="2"/>
 
     <!-- Arched Portal Frame -->
-    <path d="M825,860 L825,605 A135,135 0 0,1 1095,605 L1095,860 Z" fill="#05070D" stroke="url(#goldAccent)" stroke-width="8"/>
-    <!-- Inner Portal Luminous Arch (Great for projection reveal) -->
-    <path d="M852,860 L852,612 A108,108 0 0,1 1068,612 L1068,860 Z" fill="url(#gateGlow)" opacity="0.22"/>
-    <path d="M852,860 L852,612 A108,108 0 0,1 1068,612 L1068,860 Z" fill="none" stroke="#FFE699" stroke-width="2.5" opacity="0.8"/>
+    <path d="M825,860 L825,605 A135,135 0 0,1 1095,605 L1095,860 Z" fill="#000000" stroke="url(#goldAccent)" stroke-width="8"/>
+    <!-- Inner Portal Luminous Arch -->
+    <path d="M852,860 L852,612 A108,108 0 0,1 1068,612 L1068,860 Z" fill="url(#gateGlow)" opacity="0.26"/>
+    <path d="M852,860 L852,612 A108,108 0 0,1 1068,612 L1068,860 Z" fill="none" stroke="#F3DEC0" stroke-width="2.5" opacity="0.82"/>
 
     <!-- Decorative Gate Lattice Lines -->
-    <line x1="960" y1="504" x2="960" y2="860" stroke="#D4AF37" stroke-width="2" opacity="0.5"/>
-    <line x1="852" y1="680" x2="1068" y2="680" stroke="#D4AF37" stroke-width="1.5" opacity="0.4"/>
-    <line x1="852" y1="760" x2="1068" y2="760" stroke="#D4AF37" stroke-width="1.5" opacity="0.4"/>
+    <line x1="960" y1="504" x2="960" y2="860" stroke="#C59553" stroke-width="2" opacity="0.5"/>
+    <line x1="852" y1="680" x2="1068" y2="680" stroke="#C59553" stroke-width="1.5" opacity="0.4"/>
+    <line x1="852" y1="760" x2="1068" y2="760" stroke="#C59553" stroke-width="1.5" opacity="0.4"/>
   </g>
 
   <!-- LAYER 6: Historic Cannons (Meriam Benteng) -->
@@ -164,28 +165,28 @@
     <!-- Left Cannon -->
     <g id="cannon-left" transform="translate(415, 775)">
       <!-- Barrel -->
-      <path d="M-95,-26 L75,-42 L82,-12 L-92,4 Z" fill="#1C253D" stroke="#D4AF37" stroke-width="3"/>
-      <circle cx="-95" cy="-11" r="14" fill="#D4AF37"/>
-      <rect x="68" y="-45" width="12" height="36" rx="3" fill="#D4AF37"/>
+      <path d="M-95,-26 L75,-42 L82,-12 L-92,4 Z" fill="#2A060F" stroke="#C59553" stroke-width="3"/>
+      <circle cx="-95" cy="-11" r="14" fill="#C59553"/>
+      <rect x="68" y="-45" width="12" height="36" rx="3" fill="#C59553"/>
       <!-- Carriage -->
-      <polygon points="-55,4 45,4 65,45 -70,45" fill="#7A1422" stroke="#D4AF37" stroke-width="2.5"/>
+      <polygon points="-55,4 45,4 65,45 -70,45" fill="#7D1329" stroke="#C59553" stroke-width="2.5"/>
       <!-- Wheel -->
-      <circle cx="15" cy="42" r="36" fill="#0B1328" stroke="url(#goldAccent)" stroke-width="6"/>
-      <circle cx="15" cy="42" r="10" fill="#D4AF37"/>
-      <line x1="15" y1="8" x2="15" y2="76" stroke="#D4AF37" stroke-width="2.5"/>
-      <line x1="-19" y1="42" x2="49" y2="42" stroke="#D4AF37" stroke-width="2.5"/>
+      <circle cx="15" cy="42" r="36" fill="#1A0309" stroke="url(#goldAccent)" stroke-width="6"/>
+      <circle cx="15" cy="42" r="10" fill="#C59553"/>
+      <line x1="15" y1="8" x2="15" y2="76" stroke="#C59553" stroke-width="2.5"/>
+      <line x1="-19" y1="42" x2="49" y2="42" stroke="#C59553" stroke-width="2.5"/>
     </g>
 
     <!-- Right Cannon (Mirrored) -->
     <g id="cannon-right" transform="translate(1505, 775) scale(-1, 1)">
-      <path d="M-95,-26 L75,-42 L82,-12 L-92,4 Z" fill="#1C253D" stroke="#D4AF37" stroke-width="3"/>
-      <circle cx="-95" cy="-11" r="14" fill="#D4AF37"/>
-      <rect x="68" y="-45" width="12" height="36" rx="3" fill="#D4AF37"/>
-      <polygon points="-55,4 45,4 65,45 -70,45" fill="#7A1422" stroke="#D4AF37" stroke-width="2.5"/>
-      <circle cx="15" cy="42" r="36" fill="#0B1328" stroke="url(#goldAccent)" stroke-width="6"/>
-      <circle cx="15" cy="42" r="10" fill="#D4AF37"/>
-      <line x1="15" y1="8" x2="15" y2="76" stroke="#D4AF37" stroke-width="2.5"/>
-      <line x1="-19" y1="42" x2="49" y2="42" stroke="#D4AF37" stroke-width="2.5"/>
+      <path d="M-95,-26 L75,-42 L82,-12 L-92,4 Z" fill="#2A060F" stroke="#C59553" stroke-width="3"/>
+      <circle cx="-95" cy="-11" r="14" fill="#C59553"/>
+      <rect x="68" y="-45" width="12" height="36" rx="3" fill="#C59553"/>
+      <polygon points="-55,4 45,4 65,45 -70,45" fill="#7D1329" stroke="#C59553" stroke-width="2.5"/>
+      <circle cx="15" cy="42" r="36" fill="#1A0309" stroke="url(#goldAccent)" stroke-width="6"/>
+      <circle cx="15" cy="42" r="10" fill="#C59553"/>
+      <line x1="15" y1="8" x2="15" y2="76" stroke="#C59553" stroke-width="2.5"/>
+      <line x1="-19" y1="42" x2="49" y2="42" stroke="#C59553" stroke-width="2.5"/>
     </g>
   </g>
 
@@ -194,11 +195,11 @@
     <rect x="0" y="860" width="1920" height="220" fill="url(#groundGrad)"/>
     <line x1="0" y1="860" x2="1920" y2="860" stroke="url(#goldAccent)" stroke-width="4"/>
     <!-- Perspective Pathway Leading Out of Gate -->
-    <polygon points="845,860 1075,860 1280,1080 640,1080" fill="#1A0E1B" opacity="0.85"/>
-    <line x1="845" y1="860" x2="640" y2="1080" stroke="#D4AF37" stroke-width="2.5" opacity="0.7"/>
-    <line x1="1075" y1="860" x2="1280" y2="1080" stroke="#D4AF37" stroke-width="2.5" opacity="0.7"/>
+    <polygon points="845,860 1075,860 1280,1080 640,1080" fill="#310812" opacity="0.88"/>
+    <line x1="845" y1="860" x2="640" y2="1080" stroke="#C59553" stroke-width="2.5" opacity="0.72"/>
+    <line x1="1075" y1="860" x2="1280" y2="1080" stroke="#C59553" stroke-width="2.5" opacity="0.72"/>
     <!-- Subtle Geometric Floor Accents -->
-    <line x1="775" y1="935" x2="1145" y2="935" stroke="#D4AF37" stroke-width="1.5" opacity="0.35"/>
-    <line x1="710" y1="1005" x2="1210" y2="1005" stroke="#D4AF37" stroke-width="1.5" opacity="0.35"/>
+    <line x1="775" y1="935" x2="1145" y2="935" stroke="#C59553" stroke-width="1.5" opacity="0.38"/>
+    <line x1="710" y1="1005" x2="1210" y2="1005" stroke="#C59553" stroke-width="1.5" opacity="0.38"/>
   </g>
 </svg>
