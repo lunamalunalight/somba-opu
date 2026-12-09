@@ -3,84 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOMBA OPU — Cahaya Sejarah Makassar | Projection Mapping &amp; Asset Portal</title>
+  <title>SOMBA OPU — Dokumenter Budaya Makassar &amp; Projection Mapping</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Archival Film Grain & Reading Progress -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- NAVIGATION -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#beranda" class="brand">
         <div class="brand-mark"><span>✦</span></div>
-        <span class="brand-text gissera">SOMBA OPU</span>
+        <div class="brand-copy">
+          <span class="brand-text gissera">SOMBA OPU</span>
+          <span class="brand-sub">Dokumenter Budaya Makassar</span>
+        </div>
       </a>
 
       <ul class="nav-links">
         <li><a href="#beranda">Beranda</a></li>
-        <li><a href="#timeline">Linimasa</a></li>
+        <li><a href="#prolog">Prolog</a></li>
+        <li><a href="#timeline">Babak Sejarah</a></li>
         <li><a href="#proyektor">Teater Proyektor</a></li>
-        <li><a href="#galeri">Galeri Aset</a></li>
+        <li><a href="presentasi.html" class="nav-highlight">Presentasi Tugas Akhir</a></li>
         <li><a href="#identitas">Identitas Visual</a></li>
       </ul>
 
-      <a href="projection-demo.html" target="_blank" class="btn btn-primary btn-sm">⛶ Layar Proyektor</a>
+      <div class="nav-actions">
+        <a href="presentasi.html" class="btn btn-gold btn-sm">✦ Presentasi TA</a>
+        <a href="projection-demo.html" target="_blank" class="btn btn-outline btn-sm">⛶ Proyektor</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#beranda">Beranda</a>
+      <a href="#prolog">Prolog Sejarah</a>
+      <a href="#timeline">Babak Sejarah</a>
+      <a href="#proyektor">Teater Proyektor</a>
+      <a href="presentasi.html">✦ Presentasi Tugas Akhir — Media Pendidikan</a>
+      <a href="#identitas">Identitas Visual Makassar</a>
+      <a href="projection-demo.html" target="_blank">⛶ Buka Layar Proyektor Penuh</a>
     </div>
   </nav>
 
   <!-- HERO SECTION -->
   <header class="hero" id="beranda">
-    <div class="hero-lattice"></div>
-    <div class="hero-slash-1"></div>
-    <div class="hero-slash-2"></div>
+    <div class="hero-lattice" aria-hidden="true"></div>
+    <div class="hero-slash-1" aria-hidden="true"></div>
+    <div class="hero-slash-2" aria-hidden="true"></div>
 
-    <!-- Flowing Silk Wave Lines (Reference Image 2) -->
-    <svg class="hero-silk-waves" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <!-- Flowing Lipa Sabbe Silk Wave Lines -->
+    <svg class="hero-silk-waves" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,180 Q480,120 960,180 T1920,160" fill="none" stroke="#F3DEC0" stroke-width="2" />
       <path d="M0,360 Q480,420 960,350 T1920,380" fill="none" stroke="#F3DEC0" stroke-width="2" />
       <path d="M0,610 Q480,550 960,620 T1920,580" fill="none" stroke="#F3DEC0" stroke-width="2" />
       <path d="M0,790 Q480,840 960,770 T1920,810" fill="none" stroke="#F3DEC0" stroke-width="2" />
     </svg>
 
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Projection Mapping &amp; Heritage Showcase</div>
-        <div class="hero-title-bar">
-          <h1 class="gissera">SOMBA OPU</h1>
-        </div>
-        <p class="hero-subtitle">
-          Menghidupkan kembali kejayaan Kerajaan Gowa-Tallo melalui cahaya, arsitektur Balla Lompoa, pelayaran maritim, niaga rempah-rempah, pertunjukan Tari Pakarena, hingga semangat prajurit Makassar.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#proyektor" class="btn btn-primary">▶ Putar Demo Proyektor</a>
-          <a href="#timeline" class="btn btn-outline">Jelajahi Linimasa Sejarah</a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <strong>8 Scene</strong>
-            <span>Alur Projection Mapping</span>
-          </div>
-          <div class="stat-item">
-            <strong>14 Aset</strong>
-            <span>Ilustrasi PNG &amp; Vektor SVG</span>
-          </div>
-          <div class="stat-item">
-            <strong>1080p</strong>
-            <span>Siap Proyektor &amp; Reels</span>
-          </div>
-        </div>
+    <div class="container">
+      <div class="hero-reel-bar">
+        <span class="timecode-chip"><span class="rec-dot"></span>ARSIP DOKUMENTER • REEL 01</span>
+        <span>BENTENG SOMBA OPU • 5°11'16"S 119°24'08"E • MAKASSAR</span>
+        <span>ERA GOWA-TALLO • ABAD XVI – XVII</span>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-halo"></div>
-        <img src="user-assets/Burung.png" alt="Burung Terbang" class="hero-art-burung" />
-        <img src="user-assets/Rumah adat.png" alt="Rumah Adat Balla Lompoa Makassar" class="hero-art-rumah" />
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Dokumenter Budaya &amp; Media Pendidikan</div>
+          <div class="hero-title-bar">
+            <h1 class="gissera">SOMBA OPU</h1>
+          </div>
+          <p class="hero-kicker">Jejak Cahaya, Arsitektur, Niaga Rempah &amp; Jiwa Maritim Makassar</p>
+          <p class="hero-subtitle">
+            Sebuah karya dokumenter visual dan pertunjukan <em>projection mapping</em> yang menghidupkan kembali denyut peradaban Kerajaan Gowa-Tallo—dari megahnya Balla Lompoa, pelayaran bahari, pasar rempah internasional, keanggunan Tari Pakarena, hingga keteguhan prajurit Makassar.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyektor" class="btn btn-primary">▶ Tonton Teater Proyektor</a>
+            <a href="presentasi.html" class="btn btn-gold">✦ Presentasi Tugas Akhir</a>
+            <a href="#timeline" class="btn btn-outline">Telusuri Babak Sejarah</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>1525–1669</strong>
+              <span>Era Kejayaan Benteng Somba Opu</span>
+            </div>
+            <div class="stat-item">
+              <strong>8 Babak</strong>
+              <span>Alur Dokumenter Proyeksi</span>
+            </div>
+            <div class="stat-item">
+              <strong>10 Slide</strong>
+              <span>Presentasi Media Pendidikan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual archival-box">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <!-- Ornamental Makassar Geometric Ring -->
+          <svg class="hero-mandala-ring" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="186" fill="none" stroke="#C59553" stroke-width="1.2" stroke-dasharray="6 8" />
+            <circle cx="200" cy="200" r="164" fill="none" stroke="#F3DEC0" stroke-width="0.9" />
+            <polygon points="200,18 228,172 382,200 228,228 200,382 172,228 18,200 172,172" fill="none" stroke="#C59553" stroke-width="1" opacity="0.55" />
+          </svg>
+          <img src="user-assets/Burung.png" alt="Siluet Formasi Burung Makassar" class="hero-art-burung" />
+          <img src="user-assets/Rumah adat.png" alt="Ilustrasi Rumah Adat Balla Lompoa Makassar" class="hero-art-rumah" />
+          <div class="hero-plate-caption">PLAT ARSIP 01 • BALLA LOMPOA &amp; LANGIT SOMBA OPU</div>
+        </div>
       </div>
     </div>
 
-    <!-- Layered Wavy Burgundy + Gold Bottom Ribbon (Exact Match to Reference Image 2) -->
-    <svg class="bottom-ribbon" viewBox="0 0 1920 130" preserveAspectRatio="none">
+    <!-- Layered Wavy Burgundy + Antique Gold Bottom Ribbon -->
+    <svg class="bottom-ribbon" viewBox="0 0 1920 130" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0,45 Q380,10 760,48 T1520,38 T1920,25 L1920,130 L0,130 Z" fill="#7D1329" />
       <path d="M0,68 Q420,96 860,64 T1680,74 T1920,60 L1920,130 L0,130 Z" fill="#310812" />
       <path d="M0,65 Q420,93 860,61 T1680,71 T1920,57" fill="none" stroke="#C59553" stroke-width="3.5" />
@@ -88,410 +128,654 @@
     </svg>
   </header>
 
-  <!-- INTERACTIVE HISTORICAL TIMELINE -->
+  <!-- PROLOG / EDITORIAL DOCUMENTARY CONTEXT -->
+  <section class="section-prolog" id="prolog">
+    <div class="container prolog-grid">
+      <aside class="prolog-quote-card archival-box">
+        <span class="timecode-chip">PROLOG • FALSAFAH MAKASSAR</span>
+        <blockquote class="prolog-quote">
+          “Kualleangi tallanga na toalia — sekali layar terkembang, pantang biduk surut ke pantai.”
+        </blockquote>
+        <div class="prolog-attribution">
+          <div class="lipa-diamond" aria-hidden="true"></div>
+          <div>
+            <strong>Semboyan Bahari Pelaut Makassar</strong>
+            <span>Pilar Siri' na Pacce &amp; Kedaulatan Maritim Kerajaan Gowa-Tallo</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="prolog-essay">
+        <span class="section-tag">Catatan Kuratorial Dokumenter</span>
+        <h2 class="gissera">MEMBACA ULANG KOTA BENTENG DI MUARA JENEBERANG</h2>
+        <p>
+          Didirikan pada awal abad ke-16 oleh Raja Gowa IX Daeng Matanre Karaeng Tumapa'risi' Kallonna dan diperkokoh hingga masa Sultan Hasanuddin, <strong>Benteng Somba Opu</strong> bukan sekadar kubu pertahanan bata merah. Ia adalah pusat pemerintahan, bandar niaga kosmopolitan, dan panggung pertemuan kebudayaan Nusantara dengan para pedagang dari Malaka, Tiongkok, India, hingga Eropa.
+        </p>
+        <p>
+          Melalui medium <em>dokumenter budaya</em> dan <em>projection mapping</em>, narasi sejarah Somba Opu diterjemahkan ke dalam bahasa visual kontras tinggi—menggabungkan estetika tenun sutra <strong>Lipa Sabbe</strong>, struktur panggung <strong>Balla Lompoa</strong>, serta dinamika cahaya sebagai media pembelajaran sejarah yang menggugah generasi muda.
+        </p>
+
+        <div class="prolog-pillars">
+          <div class="pillar-mini">
+            <strong>01 • Arsitektur</strong>
+            <span>Rumah panggung Balla Lompoa &amp; benteng bata merah tepi laut.</span>
+          </div>
+          <div class="pillar-mini">
+            <strong>02 • Niaga Rempah</strong>
+            <span>Poros perdagangan cengkeh, pala, dan lada di perairan timur.</span>
+          </div>
+          <div class="pillar-mini">
+            <strong>03 • Seni &amp; Marwah</strong>
+            <span>Kelembutan Tari Pakarena berdampingan dengan keteguhan prajurit Gowa.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE HISTORICAL DOCUMENTARY CHAPTERS -->
   <section class="section-dark" id="timeline">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Babak Cerita &amp; Kehidupan Masa Lalu</span>
-        <h2 class="gissera">LINIMASA SOMBA OPU</h2>
-        <p>Pilih setiap babak sejarah untuk melihat integrasi ilustrasi asli dan aset vektor yang disusun menjadi narasi pertunjukan projection mapping.</p>
+        <div class="lipa-divider" aria-hidden="true"><span></span><div class="lipa-diamond"></div><span></span></div>
+        <span class="section-tag">Arsip Narasi Kronologis • Babak I – VI</span>
+        <h2 class="gissera">BABAK DOKUMENTER SOMBA OPU</h2>
+        <p>Telusuri enam babak utama kehidupan masyarakat Makassar masa lampau. Setiap babak memadukan arsip ilustrasi, konteks historis, serta nilai edukatif yang menjadi dasar penceritaan dalam pertunjukan proyeksi.</p>
       </div>
 
-      <div class="timeline-tabs" id="timelineTabs">
-        <button class="tab-btn active" data-chapter="0">01. Balla Lompoa</button>
-        <button class="tab-btn" data-chapter="1">02. Pelayaran Perahu</button>
-        <button class="tab-btn" data-chapter="2">03. Niaga Rempah di Laut</button>
-        <button class="tab-btn" data-chapter="3">04. Pasar Tradisional</button>
-        <button class="tab-btn" data-chapter="4">05. Tari Pakarena</button>
-        <button class="tab-btn" data-chapter="5">06. Prajurit Gowa</button>
+      <div class="timeline-tabs" id="timelineTabs" role="tablist" aria-label="Pilih Babak Sejarah">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-chapter="0">I. Balla Lompoa</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-chapter="1">II. Pelaut Gowa</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-chapter="2">III. Niaga Rempah Laut</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-chapter="3">IV. Pasar Somba Opu</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-chapter="4">V. Tari Pakarena</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-chapter="5">VI. Prajurit Gowa</button>
       </div>
 
       <div class="timeline-stage" id="timelineStage">
-        <div class="timeline-visual-box" id="tlVisual">
-          <img src="user-assets/Rumah adat.png" alt="Rumah Adat" />
+        <div class="timeline-visual-wrap">
+          <div class="timeline-visual-box archival-box" id="tlVisual">
+            <div class="timeline-composite">
+              <img class="comp-accent" src="user-assets/Burung.png" alt="Formasi Burung di Langit Makassar" />
+              <img class="comp-main" src="user-assets/Rumah adat.png" alt="Rumah Adat Balla Lompoa Makassar" />
+            </div>
+          </div>
+          <div class="pakarena-controls" id="pakarenaControls" hidden aria-label="Pilih Pose Tari Pakarena">
+            <button type="button" class="pose-pill active" data-pose="0">Pose Asli</button>
+            <button type="button" class="pose-pill" data-pose="1">Salam</button>
+            <button type="button" class="pose-pill" data-pose="2">Ayunan</button>
+            <button type="button" class="pose-pill" data-pose="3">Putaran</button>
+            <button type="button" class="pose-pill pose-pill-proj" data-pose="proj">▶ Mode Proyektor</button>
+          </div>
+          <div class="plate-meta-bar">
+            <span id="tlPlate">PLAT DOKUMENTER 01 / 06</span>
+            <span id="tlEra">ARSITEKTUR KERAJAAN • ABAD XVI</span>
+          </div>
         </div>
 
         <div class="timeline-info">
-          <span class="timeline-badge" id="tlBadge">Scene 02 • 00:06 – 00:13</span>
+          <span class="timeline-badge" id="tlBadge">BABAK I • SCENE 02 • TC 00:06 – 00:13</span>
           <h3 class="gissera" id="tlTitle">BALLA LOMPOA</h3>
-          <p id="tlDesc">
-            Benteng Somba Opu menjadi jantung pemerintahan Kerajaan Gowa-Tallo pada abad ke-16 hingga ke-17. Arsitektur rumah panggung adat Makassar berdiri megah dikelilingi pepohonan dan tembok benteng bata merah.
+          <p class="chapter-narrative" id="tlDesc">
+            Di jantung Benteng Somba Opu berdiri Balla Lompoa—istana kayu panggung bertiang kokoh yang menjadi pusat musyawarah raja, bangsawan, dan utusan mancanegara. Orientasi ruangnya selaras dengan kosmologi Makassar: kolong sebagai penopang dunia bawah, badan rumah sebagai ruang kehidupan manusia, dan bubungan atap sebagai simbol kehormatan.
           </p>
-          <div class="timeline-meta" id="tlMeta">
-            <span class="meta-pill">Aset: Rumah adat.png</span>
-            <span class="meta-pill">Aset: Burung.png</span>
-            <span class="meta-pill">Animasi: Slow Zoom + Backlight Glow</span>
+
+          <div class="edu-note">
+            <strong>Catatan Budaya &amp; Edukasi</strong>
+            <p id="tlEdu">
+              Tingkatan sambulayang (bubungan atap) pada arsitektur tradisional Makassar mencerminkan stratifikasi sosial serta nilai keseimbangan manusia dengan alam pesisir.
+            </p>
           </div>
-          <a href="#proyektor" class="btn btn-primary btn-sm">▶ Lihat di Teater Proyektor</a>
+
+          <div class="timeline-meta" id="tlMeta">
+            <span class="meta-pill">Tema: Tata Ruang Kerajaan</span>
+            <span class="meta-pill">Lokus: Muara Sungai Jeneberang</span>
+            <span class="meta-pill">Visual: Siluet Panggung &amp; Cahaya Fajar</span>
+          </div>
+
+          <div class="timeline-nav-row">
+            <div class="chapter-step-btns">
+              <button class="btn btn-outline btn-sm" id="prevChapterBtn" type="button">← Sebelumnya</button>
+              <button class="btn btn-outline btn-sm" id="nextChapterBtn" type="button">Berikutnya →</button>
+            </div>
+            <a href="#proyektor" class="btn btn-primary btn-sm">▶ Saksikan di Teater</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EMBEDDED PROJECTION MAPPING THEATER -->
+  <!-- EMBEDDED PROJECTION MAPPING SCREENING THEATER -->
   <section class="section-burgundy" id="proyektor">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Simulasi Layar 16:9 Full HD</span>
+        <div class="lipa-divider" aria-hidden="true"><span></span><div class="lipa-diamond"></div><span></span></div>
+        <span class="section-tag">Ruang Pemutaran Dokumenter • 16:9 Full HD</span>
         <h2 class="gissera">TEATER PROJECTION MAPPING</h2>
-        <p>Tonton simulasi langsung 8 scene (53 detik loop) menggunakan font <strong>Gissera</strong>, palet warna resmi, dan seluruh 6 aset PNG-mu. Kamu bisa langsung export ke file video 1080p dari dalam player.</p>
+        <p>Saksikan simulasi langsung pertunjukan <em>projection mapping</em> delapan babak (durasi 53 detik berulang mulus pada 60fps) yang memadukan tipografi <strong>Gissera</strong>, transisi geometris Makassar, efek cahaya volumetrik, dan seluruh ilustrasi sejarah Somba Opu.</p>
       </div>
 
       <div class="theater-frame">
+        <div class="theater-topbar">
+          <span><span class="rec-dot" style="display:inline-block; margin-right:8px;"></span>PEMUTARAN LANGSUNG • SOMBA OPU PROJECTION SHOW</span>
+          <span>1920 × 1080 • 8 BABAK • 00:53 LOOP</span>
+        </div>
+
         <div class="theater-embed">
-          <iframe src="projection-demo.html" title="Somba Opu Projection Mapping Demo" allowfullscreen></iframe>
+          <iframe src="projection-demo.html" title="Somba Opu Projection Mapping Documentary Screening" allowfullscreen></iframe>
         </div>
+
         <div class="theater-bar">
-          <p>Gunakan tombol <strong>1–8</strong> di dalam player untuk lompat scene, tekan <strong>F</strong> untuk layar penuh proyektor, atau klik <strong>Export Video (1080p)</strong> untuk mengunduh file video.</p>
-          <a href="projection-demo.html" target="_blank" class="btn btn-primary btn-sm">⛶ Buka Fullscreen di Tab Baru</a>
+          <p>Kontrol pemutaran di dalam layar: tekan angka <strong>1–8</strong> untuk berpindah babak, <strong>Spasi</strong> untuk jeda/putar, atau tombol <strong>F</strong> untuk pengalaman layar penuh proyektor.</p>
+          <a href="projection-demo.html" target="_blank" class="btn btn-primary btn-sm">⛶ Buka Layar Penuh di Tab Baru</a>
+        </div>
+      </div>
+
+      <!-- 8-Scene Documentary Cue Sheet -->
+      <div class="cue-sheet" aria-label="Susunan 8 Babak Pemutaran">
+        <div class="cue-item">
+          <span class="cue-time">01 • 00:00 – 00:06</span>
+          <strong>Pembukaan Mandala</strong>
+          <span>Astrolabe Makassar &amp; kilau Gissera</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">02 • 00:06 – 00:13</span>
+          <strong>Balla Lompoa</strong>
+          <span>Pemetaan arsitektur rumah adat</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">03 • 00:13 – 00:20</span>
+          <strong>Pelaut Gowa</strong>
+          <span>Pelayaran malam &amp; kompas bulan</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">04 • 00:20 – 00:27</span>
+          <strong>Niaga Rempah Laut</strong>
+          <span>Pertemuan kapal &amp; jalur rempah</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">05 • 00:27 – 00:34</span>
+          <strong>Pasar Somba Opu</strong>
+          <span>Lentera kios &amp; timbangan emas</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">06 • 00:34 – 00:41</span>
+          <strong>Tari Pakarena</strong>
+          <span>Kipas sutra &amp; gelombang Ganrang</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">07 • 00:41 – 00:48</span>
+          <strong>Prajurit Gowa</strong>
+          <span>Korona surya &amp; tekad mempertahankan benteng</span>
+        </div>
+        <div class="cue-item">
+          <span class="cue-time">08 • 00:48 – 00:53</span>
+          <strong>Penutup Dokumenter</strong>
+          <span>Bingkai filigri &amp; cahaya warisan</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ASSET GALLERY & DOWNLOAD HUB -->
-  <section class="section-dark" id="galeri">
+  <!-- DEDICATED PRESENTASI TUGAS AKHIR CTA SECTION -->
+  <section class="section-presentasi" id="presentasi">
     <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Koleksi Lengkap</span>
-        <h2 class="gissera">GALERI ASET &amp; VEKTOR</h2>
-        <p>Klik gambar mana saja untuk memperbesar (lightbox), atau unduh langsung file SVG/PNG untuk kebutuhan After Effects, Illustrator, Resolume, maupun Instagram.</p>
-      </div>
+      <div class="presentasi-card">
+        <div class="presentasi-copy">
+          <span class="timecode-chip">TUGAS AKHIR • MEDIA PENDIDIKAN</span>
+          <h2 class="gissera">PRESENTASI TUGAS AKHIR</h2>
+          <p>
+            Dirancang khusus untuk kebutuhan sidang akademik, pemaparan dosen penguji, dan sosialisasi pembelajaran budaya. Dek presentasi interaktif <strong>10 slide</strong> ini menyajikan landasan riset sejarah Somba Opu, pendekatan dokumenter visual, hingga demonstrasi <em>projection mapping</em> secara langsung dalam satu alur terpadu.
+          </p>
 
-      <div class="filter-row" id="galleryFilters">
-        <button class="tab-btn active" data-filter="all">Semua (14)</button>
-        <button class="tab-btn" data-filter="user">Ilustrasi User PNG (6)</button>
-        <button class="tab-btn" data-filter="svg169">Vektor Proyektor 16:9 (7)</button>
-        <button class="tab-btn" data-filter="ig916">Instagram 9:16 (1)</button>
-      </div>
+          <ul class="presentasi-features">
+            <li>10 slide terstruktur berbahasa Indonesia</li>
+            <li>Catatan Presenter (<code>N</code>) &amp; Grid Slide (<code>G</code>)</li>
+            <li>Navigasi keyboard &amp; mode layar penuh (<code>F</code>)</li>
+            <li>Demonstrasi langsung teater proyektor di Slide 08</li>
+          </ul>
 
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- User PNG Assets -->
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Rumah adat.png" data-caption="Rumah Adat Makassar (PNG)">
-            <img src="user-assets/Rumah adat.png" alt="Rumah Adat" />
+          <div class="presentasi-actions">
+            <a href="presentasi.html" class="btn btn-gold">✦ Buka Presentasi Tugas Akhir →</a>
+            <a href="#proyektor" class="btn btn-outline">Lihat Teater Proyektor</a>
           </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Rumah Adat</h3><span class="asset-tag">PNG</span></div>
-            <p>Ilustrasi rumah panggung tradisional Makassar dengan aksen pohon dalam palet marun-emas.</p>
-            <div class="asset-actions"><a href="user-assets/Rumah adat.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
+        </div>
 
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Perahu.png" data-caption="Perahu Tradisional Makassar (PNG)">
-            <img src="user-assets/Perahu.png" alt="Perahu" />
+        <a href="presentasi.html" class="deck-preview archival-box" aria-label="Buka Presentasi Tugas Akhir Media Pendidikan">
+          <div class="deck-preview-top">
+            <span>SLIDE 01 / 10 • SIDANG AKADEMIK</span>
+            <span>BUKA DEK ↗</span>
           </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Perahu Makassar</h3><span class="asset-tag">PNG</span></div>
-            <p>Ilustrasi kapal layar maritim Makassar digunakan pada scene pelayaran &amp; niaga rempah di laut.</p>
-            <div class="asset-actions"><a href="user-assets/Perahu.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
 
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Burung.png" data-caption="Formasi Burung Terbang (PNG)">
-            <img src="user-assets/Burung.png" alt="Burung" />
+          <div class="deck-preview-stage">
+            <div>
+              <span class="section-tag" style="font-size:10px; margin-bottom:6px;">Media Pendidikan Budaya</span>
+              <h3 class="gissera">SOMBA OPU</h3>
+              <p>Dokumenter Budaya Makassar &amp; Projection Mapping sebagai Media Edukasi Sejarah Interaktif.</p>
+            </div>
+            <div class="deck-preview-art">
+              <img src="user-assets/Rumah adat.png" alt="Pratinjau Sampul Presentasi Somba Opu" />
+            </div>
           </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Formasi Burung</h3><span class="asset-tag">PNG</span></div>
-            <p>Aset siluet burung terbang untuk elemen transisi langit pada intro, rumah adat, dan laut.</p>
-            <div class="asset-actions"><a href="user-assets/Burung.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
 
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Siluet Orang 1.png" data-caption="Prajurit Gowa — Pose 1 (PNG)">
-            <img src="user-assets/Siluet Orang 1.png" alt="Siluet Orang 1" />
+          <div class="deck-slides-strip">
+            <span>01 Sampul</span>
+            <span>02 Latar Belakang</span>
+            <span>03 Rumusan &amp; Tujuan</span>
+            <span>04 Konsep Dokumenter</span>
+            <span>05 Riset Visual</span>
+            <span>06 Masyarakat Masa Lalu</span>
+            <span>07 Narasi 8 Babak</span>
+            <span>08 Demo Langsung</span>
+            <span>09 Implementasi</span>
+            <span>10 Penutup</span>
           </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Siluet Prajurit 1</h3><span class="asset-tag">PNG</span></div>
-            <p>Pose heroik prajurit Gowa mengangkat badik/parang di tengah aura matahari emas.</p>
-            <div class="asset-actions"><a href="user-assets/Siluet Orang 1.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Siluet Orang 2.png" data-caption="Prajurit Gowa — Pose 2 (PNG)">
-            <img src="user-assets/Siluet Orang 2.png" alt="Siluet Orang 2" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Siluet Prajurit 2</h3><span class="asset-tag">PNG</span></div>
-            <p>Pose kuda-kuda prajurit Gowa sisi kiri pada scene perjuangan mempertahankan benteng.</p>
-            <div class="asset-actions"><a href="user-assets/Siluet Orang 2.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="user">
-          <div class="asset-thumb" data-lightbox="user-assets/Siluet Orang 3.png" data-caption="Prajurit Gowa — Pose 3 (PNG)">
-            <img src="user-assets/Siluet Orang 3.png" alt="Siluet Orang 3" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>Siluet Prajurit 3</h3><span class="asset-tag">PNG</span></div>
-            <p>Pose menyerang prajurit Gowa sisi kanan melengkapi formasi tiga prajurit.</p>
-            <div class="asset-actions"><a href="user-assets/Siluet Orang 3.png" download class="btn btn-outline btn-sm">⬇ Unduh</a></div>
-          </div>
-        </article>
-
-        <!-- SVG 16:9 Assets -->
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/01-benteng-somba-opu.svg" data-caption="01. Benteng Somba Opu (SVG 16:9)">
-            <img src="svg/01-benteng-somba-opu.svg" alt="Benteng Somba Opu" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>01. Benteng Somba Opu</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Gerbang lengkung ikonik, dinding bata benteng, atap tradisional, dan meriam berlapis.</p>
-            <div class="asset-actions"><a href="svg/01-benteng-somba-opu.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/02-kapal-pinisi-makassar.svg" data-caption="02. Kapal Pinisi Makassar (SVG 16:9)">
-            <img src="svg/02-kapal-pinisi-makassar.svg" alt="Kapal Pinisi" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>02. Kapal Pinisi</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Kapal Pinisi 7 layar dengan bulan emas dan 3 layer ombak parallax siap animasi.</p>
-            <div class="asset-actions"><a href="svg/02-kapal-pinisi-makassar.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/03-sultan-hasanuddin-prajurit.svg" data-caption="03. Sultan Hasanuddin & Prajurit (SVG 16:9)">
-            <img src="svg/03-sultan-hasanuddin-prajurit.svg" alt="Sultan Hasanuddin" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>03. Sultan Hasanuddin</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Siluet Sultan Hasanuddin dengan Passapu &amp; Badik bersama formasi prajurit Gowa.</p>
-            <div class="asset-actions"><a href="svg/03-sultan-hasanuddin-prajurit.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/04-ornamen-motif-makassar.svg" data-caption="04. Ornamen Motif Makassar (SVG 16:9)">
-            <img src="svg/04-ornamen-motif-makassar.svg" alt="Ornamen Makassar" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>04. Ornamen Makassar</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Bingkai sudut, divider, dan medali transisi untuk overlay projection mapping.</p>
-            <div class="asset-actions"><a href="svg/04-ornamen-motif-makassar.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/06-pertunjukan-tari-pakarena.svg" data-caption="06. Pertunjukan Tari Pakarena (SVG 16:9)">
-            <img src="svg/06-pertunjukan-tari-pakarena.svg" alt="Tari Pakarena" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>06. Tari Pakarena</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Tiga penari Pakarena bersiluet Baju Bodo &amp; kipas emas bersama penabuh gendang Ganrang.</p>
-            <div class="asset-actions"><a href="svg/06-pertunjukan-tari-pakarena.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/07-pasar-rempah-somba-opu.svg" data-caption="07. Pasar Rempah Somba Opu (SVG 16:9)">
-            <img src="svg/07-pasar-rempah-somba-opu.svg" alt="Pasar Rempah" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>07. Pasar Rempah</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Kios tradisional, lentera gantung, karung rempah, dan timbangan emas di pasar Somba Opu.</p>
-            <div class="asset-actions"><a href="svg/07-pasar-rempah-somba-opu.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <article class="asset-card" data-cat="svg169">
-          <div class="asset-thumb" data-lightbox="svg/08-transaksi-rempah-di-laut.svg" data-caption="08. Transaksi Rempah di Laut (SVG 16:9)">
-            <img src="svg/08-transaksi-rempah-di-laut.svg" alt="Transaksi Rempah di Laut" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>08. Niaga Rempah Laut</h3><span class="asset-tag">SVG 16:9</span></div>
-            <p>Dua kapal niaga bertemu di laut dengan jalur lengkung pertukaran rempah &amp; koin emas.</p>
-            <div class="asset-actions"><a href="svg/08-transaksi-rempah-di-laut.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
-
-        <!-- Instagram 9:16 Poster -->
-        <article class="asset-card" data-cat="ig916">
-          <div class="asset-thumb" data-lightbox="svg/05-poster-instagram-somba-opu.svg" data-caption="05. Cover / Poster Instagram Reels (SVG 9:16)">
-            <img src="svg/05-poster-instagram-somba-opu.svg" alt="Poster Instagram Somba Opu" />
-          </div>
-          <div class="asset-body">
-            <div class="asset-top"><h3>05. Poster Instagram</h3><span class="asset-tag">SVG 9:16</span></div>
-            <p>Cover vertikal 1080×1920 bergaya gambar 2 dengan font Gissera dan palet warna resmi.</p>
-            <div class="asset-actions"><a href="svg/05-poster-instagram-somba-opu.svg" download class="btn btn-outline btn-sm">⬇ Unduh SVG</a></div>
-          </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- BRAND IDENTITY & COLOR PALETTE -->
-  <section class="section-burgundy" id="identitas">
+  <!-- CULTURAL IDENTITY, COLOR PALETTE & GISSERA SPECIMEN -->
+  <section class="section-dark" id="identitas">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Sistem Desain</span>
-        <h2 class="gissera">PALET WARNA &amp; TIPOGRAFI</h2>
-        <p>Klik kartu warna di bawah untuk menyalin kode hex ke clipboard secara instan.</p>
+        <div class="lipa-divider" aria-hidden="true"><span></span><div class="lipa-diamond"></div><span></span></div>
+        <span class="section-tag">Sistem Identitas Budaya Makassar</span>
+        <h2 class="gissera">PALET WARNA, TIPOGRAFI &amp; MOTIF</h2>
+        <p>Bahasa visual Somba Opu bersumber dari warna tenun sutra <em>Lipa Sabbe</em>, dinding bata benteng, kilau emas maritim, dan ruang gelap panggung proyeksi. Klik setiap kartu warna untuk menyalin kode hex.</p>
       </div>
 
       <div class="palette-grid">
-        <div class="color-card" data-copy="#310812">
-          <div class="color-swatch" style="background:#310812"></div>
-          <div class="color-info"><strong>#310812</strong><span>Deep Burgundy</span></div>
+        <div class="color-card" data-copy="#310812" role="button" tabindex="0" aria-label="Salin kode warna Deep Burgundy #310812">
+          <div class="color-swatch" style="background:#310812">
+            <span class="copy-hint">Klik Salin</span>
+          </div>
+          <div class="color-info">
+            <div class="color-head"><strong>#310812</strong><span>Deep Burgundy</span></div>
+            <p class="color-meaning">Nuansa bata merah tua Benteng Somba Opu dan kedalaman suasana arsip malam Makassar.</p>
+          </div>
         </div>
-        <div class="color-card" data-copy="#000000">
-          <div class="color-swatch" style="background:#000000"></div>
-          <div class="color-info"><strong>#000000</strong><span>Pure Black</span></div>
+
+        <div class="color-card" data-copy="#000000" role="button" tabindex="0" aria-label="Salin kode warna Pure Black #000000">
+          <div class="color-swatch" style="background:#000000">
+            <span class="copy-hint">Klik Salin</span>
+          </div>
+          <div class="color-info">
+            <div class="color-head"><strong>#000000</strong><span>Pure Black</span></div>
+            <p class="color-meaning">Kanvas kontras mutlak untuk panggung <em>projection mapping</em> agar cahaya emas bersinar dramatis.</p>
+          </div>
         </div>
-        <div class="color-card" data-copy="#7D1329">
-          <div class="color-swatch" style="background:#7D1329"></div>
-          <div class="color-info"><strong>#7D1329</strong><span>Royal Maroon</span></div>
+
+        <div class="color-card" data-copy="#7D1329" role="button" tabindex="0" aria-label="Salin kode warna Royal Maroon #7D1329">
+          <div class="color-swatch" style="background:#7D1329">
+            <span class="copy-hint">Klik Salin</span>
+          </div>
+          <div class="color-info">
+            <div class="color-head"><strong>#7D1329</strong><span>Royal Maroon</span></div>
+            <p class="color-meaning">Marun bangsawan Gowa dan kilau benang sutra Lipa Sabbe yang melambangkan keberanian serta kehormatan.</p>
+          </div>
         </div>
-        <div class="color-card" data-copy="#C59553">
-          <div class="color-swatch" style="background:#C59553"></div>
-          <div class="color-info"><strong>#C59553</strong><span>Antique Gold</span></div>
+
+        <div class="color-card" data-copy="#C59553" role="button" tabindex="0" aria-label="Salin kode warna Antique Gold #C59553">
+          <div class="color-swatch" style="background:#C59553">
+            <span class="copy-hint">Klik Salin</span>
+          </div>
+          <div class="color-info">
+            <div class="color-head"><strong>#C59553</strong><span>Antique Gold</span></div>
+            <p class="color-meaning">Kejayaan niaga rempah-rempah, timbangan emas pasar Somba Opu, dan kemuliaan perhiasan adat.</p>
+          </div>
         </div>
       </div>
 
-      <div class="font-specimen">
-        <div>
-          <span class="section-tag" style="margin-bottom:4px;">Tipografi Utama</span>
-          <div class="font-specimen-title gissera">GISSERA — SOMBA OPU MAKASSAR</div>
+      <div class="cream-strip">
+        <span style="font-size:13px; color:var(--gold-light);"><strong>Sorotan Hangat Dokumenter</strong> — digunakan untuk aksen cahaya sutra &amp; keterbacaan teks pada latar gelap:</span>
+        <div class="cream-swatches">
+          <button type="button" class="mini-swatch-btn" data-copy="#F3DEC0">
+            <span class="mini-dot" style="background:#F3DEC0"></span>#F3DEC0 Warm Parchment
+          </button>
+          <button type="button" class="mini-swatch-btn" data-copy="#FFF6E8">
+            <span class="mini-dot" style="background:#FFF6E8"></span>#FFF6E8 Soft Cream
+          </button>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="fonts/Gissera.otf" download class="btn btn-outline btn-sm">⬇ Gissera.otf</a>
-          <a href="fonts/Gissera.ttf" download class="btn btn-outline btn-sm">⬇ Gissera.ttf</a>
+      </div>
+
+      <!-- Gissera Type Specimen -->
+      <div class="font-specimen archival-box">
+        <div class="font-specimen-head">
+          <div>
+            <span class="section-tag" style="margin-bottom:6px;">Spesimen Tipografi Utama</span>
+            <div class="font-specimen-title gissera">GISSERA — CAHAYA SEJARAH</div>
+          </div>
+          <div class="font-specimen-meta">DISPLAY TYPEFACE • MONUMENTAL HERITAGE</div>
         </div>
+
+        <div class="font-glyph-row">
+          <div class="glyph-set">
+            A B C D E F G H I J K L M<br />
+            N O P Q R S T U V W X Y Z<br />
+            <span style="color:var(--gold);">0 1 2 3 4 5 6 7 8 9 • ✦</span>
+          </div>
+
+          <div class="type-pairing-note">
+            <h4>Harmoni Tipografi Dokumenter</h4>
+            <p>
+              <strong>Gissera</strong> memikul karakter agung tajuk babak sejarah, dipadukan dengan <em>editorial serif</em> untuk kutipan falsafah budaya serta huruf monospasi untuk penanda waktu arsip (<em>timecode</em>).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Makassar Cultural Geometry Motifs -->
+      <div class="motif-grid">
+        <article class="motif-card">
+          <div class="motif-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <polygon points="12,2 22,12 12,22 2,12" stroke="#F3DEC0" stroke-width="1.6" />
+              <polygon points="12,6 18,12 12,18 6,12" stroke="#C59553" stroke-width="1.3" />
+            </svg>
+          </div>
+          <h3>Geometri Lipa Sabbe</h3>
+          <p>Kisi diagonal belah ketupat yang terinspirasi dari struktur anyaman sarung sutra Bugis-Makassar, memberi ritme visual pada latar tajuk dan bingkai arsip.</p>
+        </article>
+
+        <article class="motif-card">
+          <div class="motif-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M3 13L12 4L21 13" stroke="#F3DEC0" stroke-width="1.6" />
+              <path d="M6 13V20H18V13" stroke="#C59553" stroke-width="1.5" />
+              <line x1="2" y1="20" x2="22" y2="20" stroke="#C59553" stroke-width="1.4" />
+            </svg>
+          </div>
+          <h3>Siluet Balla Lompoa</h3>
+          <p>Proporsi rumah panggung bertingkat dengan bubungan runcing menghadirkan wibawa arsitektur istana Gowa-Tallo sekaligus ikon ruang pembelajaran sejarah.</p>
+        </article>
+
+        <article class="motif-card">
+          <div class="motif-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M2 10Q7 5 12 10T22 10" stroke="#F3DEC0" stroke-width="1.6" />
+              <path d="M2 15Q7 10 12 15T22 15" stroke="#C59553" stroke-width="1.6" />
+            </svg>
+          </div>
+          <h3>Arus Sutra &amp; Bahari</h3>
+          <p>Garis gelombang berlapis marun dan emas memadukan simbol ombak Selat Makassar dengan alur kibaran kain sutra pada tari dan pelayaran niaga rempah.</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer>
     <div class="container">
-      <p class="gissera" style="font-size:22px; color:#F3DEC0; margin-bottom:6px;">SOMBA OPU PROJECT</p>
-      <p>Projection Mapping &amp; Visual Heritage Kit • Makassar, Sulawesi Selatan</p>
+      <div class="lipa-divider" aria-hidden="true"><span></span><div class="lipa-diamond"></div><span></span></div>
+      <p class="gissera" style="font-size:26px; color:#F3DEC0; margin-bottom:6px;">SOMBA OPU</p>
+      <p class="footer-motto">“Ewako Makassar — Merawat Cahaya Sejarah Somba Opu”</p>
+      <p>Portal Dokumenter Budaya Makassar, Teater Projection Mapping &amp; Media Pendidikan Tugas Akhir • Sulawesi Selatan</p>
+
+      <nav class="footer-nav" aria-label="Navigasi Bawah">
+        <a href="#beranda">Beranda</a>
+        <a href="#prolog">Prolog</a>
+        <a href="#timeline">Babak Sejarah</a>
+        <a href="#proyektor">Teater Proyektor</a>
+        <a href="presentasi.html">Presentasi Tugas Akhir</a>
+        <a href="#identitas">Identitas Visual</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <div class="lightbox-inner">
-      <img id="lbImg" src="" alt="Preview" />
-      <div class="lightbox-bar">
-        <span id="lbCaption" style="color:#F3DEC0; font-weight:600;"></span>
-        <button class="btn btn-primary btn-sm" id="lbClose">✕ Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">Kode warna disalin!</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Kode warna disalin!</div>
 
   <script>
-    // Interactive Historical Timeline Data
-    const chapters = [
+    // Top Reading Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const maxScroll = h.scrollHeight - h.clientHeight;
+      const pct = maxScroll > 0 ? (h.scrollTop / maxScroll) * 100 : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // Mobile Navigation Toggle
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    navToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = '☰';
+      });
+    });
+
+    // Pakarena 4 Transparent Poses (Synced with Projection Scene 6)
+    const pakarenaPoses = [
       {
-        badge: 'Scene 02 • 00:06 – 00:13',
-        title: 'BALLA LOMPOA',
-        desc: 'Benteng Somba Opu menjadi jantung pemerintahan Kerajaan Gowa-Tallo pada abad ke-16 hingga ke-17. Arsitektur rumah panggung adat Makassar berdiri megah dikelilingi pepohonan dan tembok benteng bata merah.',
-        pills: ['Aset: Rumah adat.png', 'Aset: Burung.png', 'Animasi: Slow Zoom + Backlight Glow'],
-        visual: '<img src="user-assets/Rumah adat.png" alt="Rumah Adat" />'
+        src: 'user-assets/Pakarena-Original.png',
+        alt: 'Penari Tari Pakarena — Pose Asli',
+        label: 'POSE ASLI • SIKAP UTAMA KIPAS'
       },
       {
-        badge: 'Scene 03 • 00:13 – 00:20',
-        title: 'PELAUT GOWA',
-        desc: 'Pelaut Makassar dikenal tangguh mengarungi lautan Nusantara hingga mancanegara. Kapal layar tradisional berlayar di bawah sinar bulan emas membawa semangat bahari Kerajaan Gowa.',
-        pills: ['Aset: Perahu.png', 'Aset: Burung.png', 'Animasi: Bobbing Ombak + Kompas Bulan'],
-        visual: '<img src="user-assets/Perahu.png" alt="Perahu Makassar" />'
+        src: 'user-assets/Pakarena-Pose-1.png',
+        alt: 'Penari Tari Pakarena — Pose Salam',
+        label: 'POSE SALAM • PENGHORMATAN PEMBUKA'
       },
       {
-        badge: 'Scene 04 • 00:20 – 00:27',
-        title: 'NIAGA REMPAH DI LAUT',
-        desc: 'Pelabuhan Somba Opu pernah menjadi bandar niaga internasional yang ramai. Kapal dagang saling bertemu di perairan Makassar untuk melakukan transaksi rempah-rempah bernilai tinggi seperti cengkeh, pala, dan lada.',
-        pills: ['Aset: 2× Perahu.png', 'Vektor: 08-transaksi-rempah-di-laut.svg', 'Animasi: Jalur Rempah & Sampan'],
-        visual: '<img src="svg/08-transaksi-rempah-di-laut.svg" alt="Transaksi Rempah di Laut" />'
+        src: 'user-assets/Pakarena-Pose-2.png',
+        alt: 'Penari Tari Pakarena — Pose Ayunan',
+        label: 'POSE AYUNAN • HARMONI KIPAS & GANRANG'
       },
       {
-        badge: 'Scene 05 • 00:27 – 00:34',
-        title: 'PASAR SOMBA OPU',
-        desc: 'Di dalam dan sekitar kawasan benteng, pasar tradisional menjadi pusat interaksi masyarakat. Lentera menerangi kios kayu, karung rempah, guci keramik, dan timbangan emas yang menjadi simbol kemakmuran niaga.',
-        pills: ['Aset: Rumah adat.png', 'Vektor: 07-pasar-rempah-somba-opu.svg', 'Animasi: Lentera & Timbangan Emas'],
-        visual: '<img src="svg/07-pasar-rempah-somba-opu.svg" alt="Pasar Tradisional Somba Opu" />'
-      },
-      {
-        badge: 'Scene 06 • 00:34 – 00:41',
-        title: 'TARI PAKARENA',
-        desc: 'Kehidupan budaya masyarakat Gowa terpancar melalui pertunjukan Tari Pakarena yang lembut dan anggun dengan kipas tradisional, diiringi tabuhan ritmis gendang Ganrang Makassar.',
-        pills: ['Vektor: 06-pertunjukan-tari-pakarena.svg', 'Animasi: Ayunan Kipas + Gelombang Ganrang'],
-        visual: '<img src="svg/06-pertunjukan-tari-pakarena.svg" alt="Pertunjukan Tari Pakarena" />'
-      },
-      {
-        badge: 'Scene 07 • 00:41 – 00:48',
-        title: 'PRAJURIT GOWA',
-        desc: 'Ketika kedaulatan perdagangan maritim diuji, prajurit Gowa bangkit mempertahankan Benteng Somba Opu dengan keberanian dan kehormatan — warisan semangat "Ayam Jantan dari Timur".',
-        pills: ['Aset: Siluet Orang 1.png', 'Aset: Siluet Orang 2.png', 'Aset: Siluet Orang 3.png'],
-        visual: '<div class="timeline-trio"><img src="user-assets/Siluet Orang 2.png" alt="Prajurit 2" /><img class="center-hero" src="user-assets/Siluet Orang 1.png" alt="Prajurit 1" /><img src="user-assets/Siluet Orang 3.png" alt="Prajurit 3" /></div>'
+        src: 'user-assets/Pakarena-Pose-3.png',
+        alt: 'Penari Tari Pakarena — Pose Putaran',
+        label: 'POSE PUTARAN • ALIRAN SUTRA LIPA SABBE'
       }
     ];
 
+    let activePakarenaMode = '0';
+
+    function buildLiveFrame(sceneNum, label) {
+      return `
+        <span class="live-plate-badge"><span class="rec-dot"></span>PROYEKTOR • ${label}</span>
+        <iframe
+          class="timeline-live-iframe"
+          src="projection-demo.html?scene=${sceneNum}&preview=1&nobanner=1"
+          title="Simulasi Projection Mapping — ${label}"
+          scrolling="no"
+          loading="lazy"
+        ></iframe>
+      `;
+    }
+
+    function buildPakarenaStage(poseIdx) {
+      const idx = parseInt(poseIdx, 10) || 0;
+      const cur = pakarenaPoses[idx];
+      const leftFlank = pakarenaPoses[(idx + 3) % pakarenaPoses.length];
+      const rightFlank = pakarenaPoses[(idx + 1) % pakarenaPoses.length];
+      return `
+        <div class="pakarena-stage">
+          <svg class="pakarena-rings" viewBox="0 0 320 320" aria-hidden="true">
+            <circle cx="160" cy="160" r="146" fill="none" stroke="#C59553" stroke-width="1.2" stroke-dasharray="8 8" />
+            <circle cx="160" cy="160" r="114" fill="none" stroke="#F3DEC0" stroke-width="1" opacity="0.7" />
+            <circle cx="160" cy="160" r="82" fill="none" stroke="#C59553" stroke-width="1.5" opacity="0.55" />
+          </svg>
+          <img class="pakarena-flank pakarena-flank-left" src="${leftFlank.src}" alt="" aria-hidden="true" />
+          <img class="pakarena-flank pakarena-flank-right" src="${rightFlank.src}" alt="" aria-hidden="true" />
+          <img class="pakarena-hero-img" src="${cur.src}" alt="${cur.alt}" />
+          <div class="pakarena-mist" aria-hidden="true"></div>
+          <span class="pakarena-pose-label">${cur.label}</span>
+        </div>
+      `;
+    }
+
+    // Interactive Historical Documentary Chapters
+    const chapters = [
+      {
+        plate: 'PLAT DOKUMENTER 01 / 06',
+        era: 'ARSITEKTUR KERAJAAN • ABAD XVI',
+        badge: 'BABAK I • SCENE 02 • TC 00:06 – 00:13',
+        title: 'BALLA LOMPOA',
+        desc: 'Di jantung Benteng Somba Opu berdiri Balla Lompoa—istana kayu panggung bertiang kokoh yang menjadi pusat musyawarah raja, bangsawan, dan utusan mancanegara. Orientasi ruangnya selaras dengan kosmologi Makassar: kolong sebagai penopang dunia bawah, badan rumah sebagai ruang kehidupan manusia, dan bubungan atap sebagai simbol kehormatan.',
+        edu: 'Tingkatan sambulayang (bubungan atap) pada arsitektur tradisional Makassar mencerminkan stratifikasi sosial serta nilai keseimbangan manusia dengan alam pesisir.',
+        pills: ['Tema: Tata Ruang Kerajaan', 'Lokus: Muara Sungai Jeneberang', 'Visual: Siluet Panggung & Cahaya Fajar'],
+        isLive: false,
+        visual: '<div class="timeline-composite"><img class="comp-accent" src="user-assets/Burung.png" alt="Formasi Burung di Langit Makassar" /><img class="comp-main" src="user-assets/Rumah adat.png" alt="Rumah Adat Balla Lompoa Makassar" /></div>'
+      },
+      {
+        plate: 'PLAT DOKUMENTER 02 / 06',
+        era: 'PERADABAN BAHARI • NUSANTARA',
+        badge: 'BABAK II • SCENE 03 • TC 00:13 – 00:20',
+        title: 'PELAUT GOWA',
+        desc: 'Dari dermaga Somba Opu, armada pelaut Makassar membentangkan layar menembus angin muson menuju Maluku, Jawa, Malaka, hingga pesisir utara Australia. Berbekal pengetahuan rasi bintang, arah arus laut, dan keberanian bahari, mereka menjadikan Kerajaan Gowa-Tallo salah satu kekuatan maritim terbesar di kawasan timur.',
+        edu: 'Tradisi pelayaran Makassar melahirkan hukum laut Amanna Gappa yang mengatur etika berdagang, pembagian tanggung jawab awak kapal, dan solidaritas di samudra.',
+        pills: ['Tema: Navigasi & Maritim', 'Simbol: Perahu Layar & Kompas Bulan', 'Falsafah: Kualleangi Tallanga na Toalia'],
+        isLive: false,
+        visual: '<div class="timeline-composite"><img class="comp-accent" src="user-assets/Burung.png" alt="Burung Laut Mengiringi Pelayaran" /><img class="comp-main" src="user-assets/Perahu.png" alt="Perahu Layar Tradisional Makassar" /></div>'
+      },
+      {
+        plate: 'PLAT DOKUMENTER 03 / 06 • SIMULASI LANGSUNG',
+        era: 'BANDAR INTERNASIONAL • ABAD XVII',
+        badge: 'BABAK III • SCENE 04 • TC 00:20 – 00:27',
+        title: 'NIAGA REMPAH DI LAUT',
+        desc: 'Perairan di hadapan Somba Opu pernah menjadi pertemuan kapal niaga dari berbagai penjuru dunia. Kerajaan Gowa menerapkan prinsip laut terbuka—menolak monopoli—sehingga cengkeh, pala, lada, dan kayu cendana dipertukarkan secara adil di atas geladak dan perahu sampan pengantar.',
+        edu: 'Kebijakan perdagangan bebas Sultan Alauddin menegaskan prinsip bahwa laut diciptakan Tuhan untuk seluruh umat manusia, bukan dimonopoli satu kekuasaan.',
+        pills: ['Tema: Ekonomi Maritim', 'Komoditas: Cengkeh, Pala & Lada', 'Diplomasi: Bandar Niaga Terbuka'],
+        isLive: true,
+        scene: 4,
+        liveLabel: 'SCENE 04'
+      },
+      {
+        plate: 'PLAT DOKUMENTER 04 / 06 • SIMULASI LANGSUNG',
+        era: 'KEHIDUPAN KOTA BENTENG • ABAD XVII',
+        badge: 'BABAK IV • SCENE 05 • TC 00:27 – 00:34',
+        title: 'PASAR SOMBA OPU',
+        desc: 'Di balik tembok bata benteng, pasar tradisional berdenyut sejak senja hingga malam diterangi lentera minyak. Kios-kios kayu memajang karung rempah, kain sutra Lipa Sabbe, keramik biru-putih, dan timbangan emas—menjadi ruang perjumpaan warga lokal dengan saudagar lintas bangsa.',
+        edu: 'Keragaman permukiman dagang di sekitar Somba Opu menunjukkan masyarakat Makassar abad ke-17 yang terbuka, kosmopolitan, dan menjunjung kejujuran takaran.',
+        pills: ['Tema: Interaksi Sosial & Niaga', 'Ikon: Lentera & Timbangan Emas', 'Budaya: Kosmopolitanisme Makassar'],
+        isLive: true,
+        scene: 5,
+        liveLabel: 'SCENE 05'
+      },
+      {
+        plate: 'PLAT DOKUMENTER 05 / 06 • 4 POSE TARI',
+        era: 'SENI PERTUNJUKAN ISTANA • WARISAN',
+        badge: 'BABAK V • SCENE 06 • TC 00:34 – 00:41',
+        title: 'TARI PAKARENA',
+        desc: 'Di tengah gemuruh pelabuhan dan dinamika politik kerajaan, Tari Pakarena menghadirkan keteduhan batin. Penari berbusana Baju Bodo mengayunkan kipas dengan gerak halus dan tertib, berkontras dengan tabuhan dinamis gendang Ganrang—sebuah metafora kesabaran, kesetiaan, dan keseimbangan hidup masyarakat Makassar.',
+        edu: 'Dalam filosofi Pakarena, gerak lemah lembut penari yang berpadu dengan irama keras Ganrang melambangkan ketenangan jiwa di tengah badai kehidupan dan perjuangan.',
+        pills: ['Tema: Seni & Estetika Budaya', 'Busana: Baju Bodo & Kipas Sutra', 'Koreografi: 4 Pose Tari & Ganrang'],
+        isPakarena: true
+      },
+      {
+        plate: 'PLAT DOKUMENTER 06 / 06',
+        era: 'PERANG MAKASSAR • 1666 – 1669',
+        badge: 'BABAK VI • SCENE 07 • TC 00:41 – 00:48',
+        title: 'PRAJURIT GOWA',
+        desc: 'Ketika kedaulatan maritim dan hak berdagang bebas terancam oleh monopoli kolonial, Sultan Hasanuddin—yang dijuluki "Ayam Jantan dari Timur"—memimpin prajurit Gowa mempertahankan Benteng Somba Opu hingga titik penghabisan. Semangat kepahlawanan itu tetap menyala sebagai warisan harga diri bangsa.',
+        edu: 'Perjuangan mempertahankan Benteng Somba Opu mengajarkan nilai keberanian, solidaritas (pacce), serta pentingnya menjaga kedaulatan budaya dan ekonomi maritim.',
+        pills: ['Tema: Kepahlawanan & Kedaulatan', 'Tokoh: Sultan Hasanuddin & Prajurit Gowa', 'Nilai: Siri\' na Pacce — Ewako Makassar'],
+        isLive: false,
+        visual: '<div class="timeline-trio"><img src="user-assets/Siluet Orang 2.png" alt="Siluet Prajurit Gowa Sisi Kiri" /><img class="center-hero" src="user-assets/Siluet Orang 1.png" alt="Siluet Prajurit Utama Gowa" /><img src="user-assets/Siluet Orang 3.png" alt="Siluet Prajurit Gowa Sisi Kanan" /></div>'
+      }
+    ];
+
+    let activeChapter = 0;
     const tlVisual = document.getElementById('tlVisual');
+    const pakarenaControls = document.getElementById('pakarenaControls');
+    const poseBtns = Array.from(document.querySelectorAll('#pakarenaControls .pose-pill'));
+    const tlPlate = document.getElementById('tlPlate');
+    const tlEra = document.getElementById('tlEra');
     const tlBadge = document.getElementById('tlBadge');
     const tlTitle = document.getElementById('tlTitle');
     const tlDesc = document.getElementById('tlDesc');
+    const tlEdu = document.getElementById('tlEdu');
     const tlMeta = document.getElementById('tlMeta');
+    const tabBtns = Array.from(document.querySelectorAll('#timelineTabs .tab-btn'));
 
-    document.querySelectorAll('#timelineTabs .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#timelineTabs .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const ch = chapters[parseInt(btn.dataset.chapter, 10)];
-        tlVisual.innerHTML = ch.visual;
+    function renderPakarenaMode(mode) {
+      activePakarenaMode = mode;
+      poseBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.pose === mode));
+      if (mode === 'proj') {
+        tlVisual.classList.add('is-live-frame');
+        tlVisual.innerHTML = buildLiveFrame(6, 'SCENE 06');
+      } else {
+        tlVisual.classList.remove('is-live-frame');
+        tlVisual.innerHTML = buildPakarenaStage(mode);
+      }
+    }
+
+    function renderChapter(index) {
+      activeChapter = (index + chapters.length) % chapters.length;
+      const ch = chapters[activeChapter];
+
+      tabBtns.forEach((b, i) => {
+        const isActive = i === activeChapter;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+      });
+
+      pakarenaControls.hidden = !ch.isPakarena;
+
+      tlVisual.classList.add('is-switching');
+      setTimeout(() => {
+        if (ch.isPakarena) {
+          renderPakarenaMode(activePakarenaMode);
+        } else if (ch.isLive) {
+          tlVisual.classList.add('is-live-frame');
+          tlVisual.innerHTML = buildLiveFrame(ch.scene, ch.liveLabel);
+        } else {
+          tlVisual.classList.remove('is-live-frame');
+          tlVisual.innerHTML = ch.visual;
+        }
+        tlPlate.textContent = ch.plate;
+        tlEra.textContent = ch.era;
         tlBadge.textContent = ch.badge;
         tlTitle.textContent = ch.title;
         tlDesc.textContent = ch.desc;
+        tlEdu.textContent = ch.edu;
         tlMeta.innerHTML = ch.pills.map(p => `<span class="meta-pill">${p}</span>`).join('');
-      });
-    });
+        tlVisual.classList.remove('is-switching');
+      }, 140);
+    }
 
-    // Gallery Filters
-    document.querySelectorAll('#galleryFilters .tab-btn').forEach(btn => {
+    poseBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#galleryFilters .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('#galleryGrid .asset-card').forEach(card => {
-          card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
-        });
+        if (!chapters[activeChapter].isPakarena) return;
+        renderPakarenaMode(btn.dataset.pose);
       });
     });
 
-    // Lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbCaption = document.getElementById('lbCaption');
-    document.querySelectorAll('[data-lightbox]').forEach(el => {
-      el.addEventListener('click', () => {
-        lbImg.src = el.dataset.lightbox;
-        lbCaption.textContent = el.dataset.caption;
-        lightbox.classList.add('open');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderChapter(parseInt(btn.dataset.chapter, 10));
       });
     });
-    document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', e => {
-      if (e.target === lightbox) lightbox.classList.remove('open');
-    });
+
+    document.getElementById('prevChapterBtn').addEventListener('click', () => renderChapter(activeChapter - 1));
+    document.getElementById('nextChapterBtn').addEventListener('click', () => renderChapter(activeChapter + 1));
 
     // Copy Palette Hex
     const toast = document.getElementById('toast');
     let toastTimer = null;
-    document.querySelectorAll('[data-copy]').forEach(card => {
-      card.addEventListener('click', () => {
-        const hex = card.dataset.copy;
-        navigator.clipboard?.writeText(hex).catch(() => {});
-        toast.textContent = `Kode warna ${hex} disalin!`;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex).catch(() => {});
+      toast.textContent = `Kode warna ${hex} disalin ke clipboard`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(el => {
+      el.addEventListener('click', () => copyHex(el.dataset.copy));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          copyHex(el.dataset.copy);
+        }
       });
     });
   </script>

@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMBA OPU — Presentasi Tugas Akhir Media Pendidikan Budaya Makassar</title>
+  <style>
+    @font-face {
+      font-family: 'Gissera';
+      src: url('fonts/Gissera.otf') format('opentype'),
+           url('fonts/Gissera.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --burgundy: #310812;
+      --burgundy-deep: #170308;
+      --black: #000000;
+      --maroon: #7D1329;
+      --maroon-bright: #9C1934;
+      --gold: #C59553;
+      --gold-light: #F3DEC0;
+      --cream: #FFF6E8;
+      --muted: #D5B996;
+      --surface: rgba(25, 4, 10, 0.80);
+      --surface-soft: rgba(49, 8, 18, 0.62);
+      --surface-strong: rgba(12, 2, 5, 0.94);
+      --border: rgba(197, 149, 83, 0.34);
+      --border-strong: rgba(197, 149, 83, 0.65);
+      --radius: 14px;
+      --topbar-h: 54px;
+      --dock-h: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--black);
+      color: var(--cream);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gissera {
+      font-family: 'Gissera', Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      letter-spacing: 0.045em;
+    }
+
+    .mono {
+      font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    }
+
+    .serif-editorial {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* ===== PERSISTENT DOCUMENTARY BACKDROP ===== */
+    .deck-shell {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 18% 18%, #631022 0%, var(--burgundy) 40%, #150307 78%, var(--black) 100%);
+      overflow: hidden;
+    }
+
+    /* Diagonal Diamond Lattice (Lipa Sabbe Accent) */
+    .bg-lattice {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(45deg, rgba(197, 149, 83, 0.13) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(197, 149, 83, 0.13) 1px, transparent 1px);
+      background-size: 68px 68px;
+      clip-path: polygon(0 0, 38% 0, 18% 100%, 0 100%);
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    .bg-lattice-right {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(45deg, rgba(197, 149, 83, 0.08) 1px, transparent 1px),
+        linear-gradient(-45deg, rgba(197, 149, 83, 0.08) 1px, transparent 1px);
+      background-size: 68px 68px;
+      clip-path: polygon(84% 0, 100% 0, 100% 100%, 72% 100%);
+      opacity: 0.5;
+      z-index: 1;
+    }
+
+    /* Bold Diagonal Crimson Slashes (Reference Image 2) */
+    .bg-slash-1, .bg-slash-2 {
+      position: absolute;
+      top: -12%;
+      bottom: -12%;
+      pointer-events: none;
+      transform: skewX(-22deg);
+      z-index: 1;
+    }
+
+    .bg-slash-1 {
+      right: 17%;
+      width: 64px;
+      background: rgba(125, 19, 41, 0.42);
+    }
+
+    .bg-slash-2 {
+      right: 9%;
+      width: 24px;
+      background: rgba(125, 19, 41, 0.30);
+    }
+
+    /* Flowing Silk Lines */
+    .bg-silk-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.32;
+      z-index: 1;
+    }
+
+    /* Layered Burgundy-Gold Bottom Wave Ribbon */
+    .bg-bottom-ribbon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--dock-h) - 10px);
+      width: 100%;
+      height: 82px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.78;
+    }
+
+    /* Documentary Vignette & Subtle Film Grain */
+    .bg-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 54%, rgba(0, 0, 0, 0.62) 100%);
+      z-index: 3;
+    }
+
+    .bg-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle Cinema Frame Corner Ticks */
+    .cinema-ticks {
+      position: absolute;
+      top: calc(var(--topbar-h) + 12px);
+      left: 18px;
+      right: 18px;
+      bottom: calc(var(--dock-h) + 12px);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .cinema-ticks span {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(197, 149, 83, 0.35);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .cinema-ticks .tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .cinema-ticks .tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .cinema-ticks .bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .cinema-ticks .br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    /* ===== TOP DOCUMENTARY HEADER BAR ===== */
+    .topbar {
+      position: relative;
+      z-index: 30;
+      height: var(--topbar-h);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(10, 2, 4, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-diamond {
+      width: 26px;
+      height: 26px;
+      background: var(--maroon);
+      border: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-diamond span {
+      transform: rotate(-45deg);
+      font-size: 11px;
+      color: var(--gold-light);
+    }
+
+    .brand-label {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .brand-label strong {
+      font-size: 17px;
+      color: var(--cream);
+      letter-spacing: 0.09em;
+    }
+
+    .brand-label small {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .timecode-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(125, 19, 41, 0.48);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 11px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(197, 149, 83, 0.12);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-back:hover {
+      background: rgba(197, 149, 83, 0.25);
+      border-color: var(--gold);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    /* ===== SLIDES STAGE ===== */
+    .stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 44px 36px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateX(42px) scale(0.985);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0.5s;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(197, 149, 83, 0.4) transparent;
+    }
+
+    .slide.prev-exit {
+      transform: translateX(-42px) scale(0.985);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0s linear 0s;
+    }
+
+    /* Staggered Entrance Animations */
+    .slide .stagger {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active .stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide.active .s1 { transition-delay: 0.08s; }
+    .slide.active .s2 { transition-delay: 0.17s; }
+    .slide.active .s3 { transition-delay: 0.26s; }
+    .slide.active .s4 { transition-delay: 0.35s; }
+    .slide.active .s5 { transition-delay: 0.44s; }
+
+    .slide-inner {
+      width: min(1220px, 100%);
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ===== SHARED EDITORIAL SLIDE TYPOGRAPHY & COMPONENTS ===== */
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chapter-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 4px 12px;
+      background: rgba(125, 19, 41, 0.62);
+      border-left: 3.5px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      font-size: clamp(26px, 3.1vw, 42px);
+      line-height: 1.12;
+      color: var(--cream);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .slide-lead {
+      font-size: clamp(13.5px, 1.15vw, 15.5px);
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    .gold-rule {
+      width: 72px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-top: 2px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+      position: relative;
+    }
+
+    .doc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(197, 149, 83, 0.45), transparent);
+    }
+
+    .doc-card h3 {
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .doc-card p {
+      font-size: 13.5px;
+      color: var(--cream);
+      opacity: 0.92;
+      line-height: 1.55;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: rgba(197, 149, 83, 0.14);
+      border: 1px solid rgba(197, 149, 83, 0.38);
+      color: var(--gold-light);
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      transition: all 0.22s ease;
+    }
+
+    .btn-action.primary {
+      background: linear-gradient(135deg, var(--maroon), var(--burgundy));
+      color: var(--cream);
+      box-shadow: 0 10px 26px rgba(125, 19, 41, 0.45);
+    }
+
+    .btn-action.primary:hover {
+      background: linear-gradient(135deg, var(--maroon-bright), #4A0C1B);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(197, 149, 83, 0.26);
+    }
+
+    .btn-action.outline {
+      background: rgba(197, 149, 83, 0.12);
+      color: var(--gold-light);
+    }
+
+    .btn-action.outline:hover {
+      background: rgba(197, 149, 83, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* ===== SLIDE 1: COVER ===== */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: rgba(125, 19, 41, 0.72);
+      border: 1px solid rgba(197, 149, 83, 0.55);
+      border-left: 4px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .cover-title-box {
+      display: inline-block;
+      background: linear-gradient(105deg, var(--maroon) 0%, rgba(125, 19, 41, 0.86) 100%);
+      border-left: 6px solid var(--gold);
+      padding: 10px 26px 8px 20px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      margin-bottom: 14px;
+    }
+
+    .cover-title-box h1 {
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 1.02;
+      color: var(--cream);
+      letter-spacing: 0.08em;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(17px, 1.75vw, 22px);
+      color: var(--gold-light);
+      line-height: 1.38;
+      margin-bottom: 20px;
+      max-width: 600px;
+    }
+
+    .cover-slate {
+      background: rgba(14, 2, 6, 0.78);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 20px;
+      max-width: 560px;
+    }
+
+    .slate-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .slate-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slate-value {
+      font-size: 13.5px;
+      color: var(--cream);
+      font-weight: 600;
+      padding: 2px 6px;
+      margin-left: -6px;
+      border-radius: 5px;
+      outline: none;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .slate-value:hover {
+      background: rgba(197, 149, 83, 0.12);
+    }
+
+    .slate-value:focus {
+      background: rgba(125, 19, 41, 0.45);
+      box-shadow: 0 0 0 1px var(--gold);
+    }
+
+    .slate-hint {
+      grid-column: 1 / -1;
+      font-size: 10.5px;
+      color: var(--muted);
+      opacity: 0.78;
+      border-top: 1px dashed rgba(197, 149, 83, 0.24);
+      padding-top: 7px;
+      margin-top: 2px;
+    }
+
+    .cover-visual {
+      position: relative;
+      height: 410px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cover-halo {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      top: 24px;
+      background: radial-gradient(circle, rgba(197, 149, 83, 0.42) 0%, rgba(125, 19, 41, 0.24) 48%, transparent 72%);
+      border: 1px solid rgba(197, 149, 83, 0.25);
+      box-shadow: 0 0 80px rgba(197, 149, 83, 0.16);
+    }
+
+    .cover-ring {
+      position: absolute;
+      width: 386px;
+      height: 386px;
+      top: 1px;
+      border-radius: 50%;
+      border: 1px dashed rgba(197, 149, 83, 0.28);
+      animation: slowSpin 48s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cover-burung {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 220px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
+      animation: floatGentle 6s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .cover-rumah {
+      position: relative;
+      width: min(440px, 100%);
+      max-height: 330px;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.78));
+      z-index: 2;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-9px) translateX(-5px); }
+    }
+
+    /* ===== SLIDE 2: LATAR BELAKANG ===== */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .stack-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .point-row {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .point-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--maroon), var(--burgundy));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .point-row h3 {
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .point-row p {
+      font-size: 13px;
+      color: var(--cream);
+      opacity: 0.9;
+    }
+
+    .archive-plate {
+      background: rgba(14, 2, 6, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+
+    .archive-img-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 149, 83, 0.3);
+      background: var(--burgundy-deep);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .archive-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .quote-ribbon {
+      border-left: 3px solid var(--gold);
+      padding: 8px 14px;
+      background: rgba(125, 19, 41, 0.28);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    /* ===== SLIDE 3: RUMUSAN MASALAH & TUJUAN ===== */
+    .cols-2-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .column-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .column-panel.highlight {
+      background: linear-gradient(160deg, rgba(125, 19, 41, 0.34) 0%, rgba(20, 3, 8, 0.88) 100%);
+      border-color: var(--border-strong);
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(197, 149, 83, 0.25);
+      padding-bottom: 10px;
+    }
+
+    .col-header h3 {
+      font-size: 19px;
+      color: var(--gold-light);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diamond-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .diamond-bullet {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      background: var(--maroon);
+      border: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      display: grid;
+      place-items: center;
+    }
+
+    .diamond-bullet span {
+      transform: rotate(-45deg);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .diamond-item h4 {
+      font-size: 14.5px;
+      color: var(--cream);
+      margin-bottom: 3px;
+    }
+
+    .diamond-item p {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ===== SLIDE 4: KONSEP DOKUMENTER ===== */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(125, 19, 41, 0.55);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .pillar-card h3 {
+      font-size: 15.5px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .pillar-card p {
+      font-size: 13px;
+      color: var(--cream);
+      opacity: 0.9;
+    }
+
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      background: rgba(12, 2, 5, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .pipe-step {
+      position: relative;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(49, 8, 18, 0.65);
+      border: 1px solid rgba(197, 149, 83, 0.22);
+      text-align: center;
+    }
+
+    .pipe-step small {
+      display: block;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-bottom: 2px;
+    }
+
+    .pipe-step strong {
+      font-size: 12px;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    /* ===== SLIDE 5: RISET IDENTITAS VISUAL ===== */
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+
+    .swatch-top {
+      height: 64px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(197, 149, 83, 0.35);
+    }
+
+    .swatch-hex {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--cream);
+      border: 1px solid rgba(255, 246, 232, 0.22);
+    }
+
+    .swatch-body {
+      padding: 12px 14px;
+    }
+
+    .swatch-body h4 {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .swatch-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .identity-lower {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .type-specimen {
+      background: linear-gradient(135deg, rgba(125, 19, 41, 0.35), rgba(16, 3, 7, 0.9));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .type-big {
+      font-size: clamp(26px, 2.8vw, 38px);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+
+    .type-alpha {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+    }
+
+    .motif-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .motif-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .motif-chip {
+      background: rgba(14, 2, 6, 0.72);
+      border: 1px solid rgba(197, 149, 83, 0.3);
+      border-radius: 9px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .motif-chip svg {
+      width: 100%;
+      height: 30px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .motif-chip span {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* ===== SLIDE 6: EKSPLORASI ILUSTRASI ===== */
+    .showcase-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .exhibit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .exhibit-stage {
+      height: 208px;
+      position: relative;
+      background: radial-gradient(circle at 50% 56%, rgba(125, 19, 41, 0.56) 0%, #170308 76%, #070103 100%);
+      border-bottom: 1px solid rgba(197, 149, 83, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .exhibit-stage img {
+      max-width: 92%;
+      max-height: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .exhibit-card:hover .exhibit-stage img {
+      transform: scale(1.03);
+    }
+
+    .exhibit-burung-mini {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 80px !important;
+      max-height: 52px !important;
+      opacity: 0.92;
+    }
+
+    .pakarena-quartet {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .pakarena-quartet img {
+      height: 148px;
+      width: auto;
+      max-width: 30%;
+      margin: 0 -6px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.78));
+      transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
+    }
+
+    .pakarena-quartet img.pakarena-lead {
+      height: 184px;
+      max-width: 40%;
+      z-index: 3;
+      filter: drop-shadow(0 0 18px rgba(197, 149, 83, 0.55));
+    }
+
+    .pakarena-quartet.single-mode img {
+      display: none;
+    }
+
+    .pakarena-quartet.single-mode img.is-focused {
+      display: block;
+      height: 188px;
+      max-width: 86%;
+      margin: 0;
+      z-index: 4;
+      filter: drop-shadow(0 0 22px rgba(197, 149, 83, 0.6));
+    }
+
+    .pose-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .pose-pill {
+      background: rgba(125, 19, 41, 0.34);
+      border: 1px solid rgba(197, 149, 83, 0.36);
+      color: var(--gold-light);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pose-pill:hover,
+    .pose-pill.active {
+      background: rgba(197, 149, 83, 0.32);
+      border-color: var(--gold-light);
+      color: var(--cream);
+    }
+
+    .trio-warriors {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .trio-warriors img {
+      height: 146px;
+      width: auto;
+      max-width: 34%;
+      object-fit: contain;
+    }
+
+    .trio-warriors img.hero-center {
+      height: 178px;
+      z-index: 2;
+      filter: drop-shadow(0 0 18px rgba(197, 149, 83, 0.45));
+    }
+
+    .exhibit-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .exhibit-meta {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .exhibit-body h3 {
+      font-size: 16.5px;
+      color: var(--cream);
+    }
+
+    .exhibit-body p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.46;
+    }
+
+    /* ===== SLIDE 7: STORYBOARD 8 BABAK ===== */
+    .storyboard-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .scenes-8-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .scene-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .scene-tile:hover,
+    .scene-tile.active-scene {
+      background: rgba(125, 19, 41, 0.42);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .scene-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scene-num {
+      font-size: 10.5px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .scene-tc {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .scene-tile h4 {
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+
+    .scene-tile p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .storyboard-preview {
+      background: rgba(12, 2, 5, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sb-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(125, 19, 41, 0.48), #0b0104);
+      border: 1px solid rgba(197, 149, 83, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sb-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+      background: #000;
+    }
+
+    .sb-frame.live-mode iframe {
+      display: block;
+    }
+
+    .sb-frame.live-mode img,
+    .sb-frame.live-mode .sb-pakarena-stage {
+      display: none;
+    }
+
+    .sb-pakarena-stage {
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 8px 10px 4px;
+      background: radial-gradient(circle at 50% 55%, rgba(197, 149, 83, 0.24), rgba(125, 19, 41, 0.46) 48%, #0b0104 88%);
+    }
+
+    .sb-pakarena-stage img {
+      height: 84%;
+      width: auto;
+      max-width: 26%;
+      object-fit: contain;
+      margin: 0 -4px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.78));
+    }
+
+    .sb-pakarena-stage img.lead {
+      height: 95%;
+      z-index: 2;
+      filter: drop-shadow(0 0 18px rgba(197, 149, 83, 0.55));
+    }
+
+    .sb-frame.pakarena-static-mode > img {
+      display: none;
+    }
+
+    .sb-frame.pakarena-static-mode .sb-pakarena-stage {
+      display: flex;
+    }
+
+    .sb-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sb-mode-toggle {
+      display: inline-flex;
+      background: rgba(24, 4, 9, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .sb-mode-btn {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sb-mode-btn.active {
+      background: linear-gradient(135deg, var(--maroon), #4A0C1B);
+      color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(197, 149, 83, 0.45);
+    }
+
+    .sb-thumb-btn img.contain-thumb {
+      object-fit: contain;
+      background: radial-gradient(circle, rgba(125, 19, 41, 0.65), #160308);
+      padding: 2px;
+    }
+
+    .sb-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sb-thumb-btn {
+      background: rgba(49, 8, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px;
+      cursor: pointer;
+      color: var(--gold-light);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .sb-thumb-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sb-thumb-btn:hover,
+    .sb-thumb-btn.active {
+      border-color: var(--gold);
+      background: rgba(125, 19, 41, 0.55);
+    }
+
+    /* ===== SLIDE 8: LIVE PROJECTION MAPPING DEMO ===== */
+    .demo-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .demo-theater {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: #000;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 36px rgba(197, 149, 83, 0.14);
+    }
+
+    .demo-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 280px);
+      background: #000;
+    }
+
+    .demo-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .demo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(16, 3, 7, 0.96);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .demo-footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .demo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== SLIDE 9: NILAI EDUKATIF & IMPLEMENTASI ===== */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .impact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .impact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .impact-top h3 {
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+
+    .impact-card p {
+      font-size: 13px;
+      color: var(--cream);
+      opacity: 0.92;
+      line-height: 1.5;
+    }
+
+    .impact-metric {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px dashed rgba(197, 149, 83, 0.25);
+      padding-top: 7px;
+      margin-top: auto;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: linear-gradient(90deg, rgba(125, 19, 41, 0.42), rgba(24, 4, 9, 0.88), rgba(125, 19, 41, 0.42));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: center;
+    }
+
+    .summary-strip strong {
+      display: block;
+      font-size: 15px;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .summary-strip span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== SLIDE 10: PENUTUP ===== */
+    .closing-wrap {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      position: relative;
+      padding: 18px 20px;
+    }
+
+    .closing-emblem {
+      position: relative;
+      width: 240px;
+      height: 130px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .closing-glow {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      top: -24px;
+      background: radial-gradient(circle, rgba(197, 149, 83, 0.34), rgba(125, 19, 41, 0.16) 55%, transparent 72%);
+    }
+
+    .closing-emblem img.rumah {
+      position: relative;
+      height: 112px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+      z-index: 2;
+    }
+
+    .closing-emblem img.burung {
+      position: absolute;
+      top: -4px;
+      right: 0;
+      width: 112px;
+      z-index: 3;
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    .closing-title {
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.05;
+      color: var(--cream);
+      letter-spacing: 0.09em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+    }
+
+    .closing-tagline {
+      font-size: clamp(18px, 1.9vw, 25px);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .closing-msg {
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .closing-qa-box {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(125, 19, 41, 0.56);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .closing-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* ===== BOTTOM PRESENTATION DOCK ===== */
+    .dock {
+      position: relative;
+      z-index: 30;
+      height: var(--dock-h);
+      flex-shrink: 0;
+      background: rgba(10, 2, 4, 0.92);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(197, 149, 83, 0.16);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--maroon-bright), var(--gold), var(--gold-light));
+      box-shadow: 0 0 12px rgba(197, 149, 83, 0.65);
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .slide-counter {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: rgba(125, 19, 41, 0.48);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .dock-slide-name {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(125, 19, 41, 0.28);
+      border: 1px solid rgba(197, 149, 83, 0.38);
+      color: var(--cream);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(197, 149, 83, 0.24);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(197, 149, 83, 0.30);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 10px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(197, 149, 83, 0.35);
+      color: var(--gold);
+      font-family: Consolas, monospace;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* ===== SPEAKER NOTES DRAWER (N) ===== */
+    .notes-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: calc(var(--dock-h) + 14px);
+      width: min(470px, calc(100vw - 40px));
+      max-height: 52vh;
+      background: rgba(13, 2, 6, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      pointer-events: none;
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-drawer.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notes-head-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .notes-head-title strong {
+      font-size: 13px;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .notes-body {
+      padding: 14px 16px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notes-cue {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .notes-script {
+      font-size: 13.5px;
+      color: var(--cream);
+      line-height: 1.62;
+    }
+
+    .notes-tips {
+      background: rgba(125, 19, 41, 0.28);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    /* ===== SLIDE OVERVIEW GRID MODAL (G) ===== */
+    .grid-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 1, 3, 0.92);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 32px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    .grid-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
+    }
+
+    .grid-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-modal-head h2 {
+      font-size: 26px;
+      color: var(--cream);
+    }
+
+    .overview-cards {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      overflow-y: auto;
+      padding-bottom: 20px;
+    }
+
+    .ov-card {
+      background: linear-gradient(155deg, rgba(49, 8, 18, 0.9), rgba(14, 2, 6, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .ov-card:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+      background: linear-gradient(155deg, rgba(125, 19, 41, 0.65), rgba(20, 3, 8, 0.96));
+    }
+
+    .ov-card.current {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(197, 149, 83, 0.35);
+    }
+
+    .ov-num {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      color: var(--cream);
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    .ov-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .shortcut-footer {
+      max-width: 1240px;
+      width: 100%;
+      margin: auto auto 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .slide { padding: 18px 24px 28px; }
+      .cover-grid, .split-2, .cols-2-eq, .identity-lower, .storyboard-layout {
+        grid-template-columns: 1fr;
+      }
+      .cover-visual { height: 280px; }
+      .palette-row, .showcase-4 { grid-template-columns: repeat(2, 1fr); }
+      .overview-cards { grid-template-columns: repeat(3, 1fr); }
+      .pipeline-bar { grid-template-columns: repeat(2, 1fr); }
+      .topbar-center { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar { padding: 0 14px; }
+      .brand-label small { display: none; }
+      .dock { padding: 0 12px; }
+      .dock-slide-name, .kbd { display: none; }
+      .grid-2x2, .impact-grid, .palette-row, .showcase-4, .scenes-8-grid, .summary-strip, .cover-slate {
+        grid-template-columns: 1fr;
+      }
+      .overview-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <!-- Documentary Aesthetic Backdrop -->
+    <div class="bg-lattice"></div>
+    <div class="bg-lattice-right"></div>
+    <div class="bg-slash-1"></div>
+    <div class="bg-slash-2"></div>
+
+    <svg class="bg-silk-waves" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,190 Q480,125 960,185 T1920,165" fill="none" stroke="#F3DEC0" stroke-width="1.6" />
+      <path d="M0,410 Q520,475 1020,395 T1920,425" fill="none" stroke="#C59553" stroke-width="1.4" />
+      <path d="M0,660 Q460,595 960,670 T1920,625" fill="none" stroke="#F3DEC0" stroke-width="1.5" />
+      <path d="M0,850 Q520,900 1000,825 T1920,860" fill="none" stroke="#C59553" stroke-width="1.3" />
+    </svg>
+
+    <svg class="bg-bottom-ribbon" viewBox="0 0 1920 130" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 Q380,14 760,52 T1520,40 T1920,28 L1920,130 L0,130 Z" fill="#7D1329" />
+      <path d="M0,72 Q420,98 860,68 T1680,76 T1920,62 L1920,130 L0,130 Z" fill="#310812" />
+      <path d="M0,69 Q420,95 860,65 T1680,73 T1920,59" fill="none" stroke="#C59553" stroke-width="3" />
+      <path d="M0,108 Q480,90 960,108 T1920,96 L1920,130 L0,130 Z" fill="#C59553" />
+    </svg>
+
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+    <div class="cinema-ticks" aria-hidden="true">
+      <span class="tl"></span>
+      <span class="tr"></span>
+      <span class="bl"></span>
+      <span class="br"></span>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-diamond"><span>✦</span></div>
+        <div class="brand-label">
+          <strong class="gissera">SOMBA OPU</strong>
+          <small>Presentasi Tugas Akhir • Media Pendidikan</small>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <span class="rec-dot"></span>
+        <span id="topChapter">PROLOG • SAMPUL TUGAS AKHIR</span>
+        <span class="timecode-pill mono" id="topTimecode">TC 01:00</span>
+      </div>
+
+      <div class="topbar-right">
+        <a href="index.html" class="nav-back">← Kembali ke Website</a>
+      </div>
+    </header>
+
+    <!-- MAIN SLIDE STAGE -->
+    <main class="stage" id="stage" aria-live="polite">
+
+      <!-- ================= SLIDE 1: SAMPUL TUGAS AKHIR ================= -->
+      <section class="slide active" data-index="0" data-chapter="PROLOG • SAMPUL TUGAS AKHIR" data-tc="TC 01:00" data-title="Sampul Tugas Akhir">
+        <div class="slide-inner">
+          <div class="cover-grid">
+            <div>
+              <div class="cover-badge stagger s1">✦ TUGAS AKHIR • MEDIA PENDIDIKAN</div>
+              <div class="cover-title-box stagger s2">
+                <h1 class="gissera">SOMBA OPU</h1>
+              </div>
+              <p class="cover-subtitle serif-editorial stagger s3">
+                Media Pendidikan Budaya Makassar Berbasis Dokumenter &amp; Projection Mapping
+              </p>
+
+              <div class="cover-slate stagger s4" aria-label="Identitas Penulis Tugas Akhir">
+                <div class="slate-field">
+                  <span class="slate-label">Nama Mahasiswa</span>
+                  <span class="slate-value" contenteditable="true" spellcheck="false">[Nama Lengkap Mahasiswa]</span>
+                </div>
+                <div class="slate-field">
+                  <span class="slate-label">Nomor Induk (NIM)</span>
+                  <span class="slate-value mono" contenteditable="true" spellcheck="false">[NIM: 2026XXXXXX]</span>
+                </div>
+                <div class="slate-field">
+                  <span class="slate-label">Program Studi</span>
+                  <span class="slate-value" contenteditable="true" spellcheck="false">[Desain Komunikasi Visual / Pendidikan]</span>
+                </div>
+                <div class="slate-field">
+                  <span class="slate-label">Tahun Akademik</span>
+                  <span class="slate-value mono" contenteditable="true" spellcheck="false">2026 • Makassar</span>
+                </div>
+                <div class="slate-hint">
+                  ✦ Tip Sidang: Klik langsung kolom identitas di atas untuk menyesuaikan Nama, NIM, atau Program Studi sebelum tampil.
+                </div>
+              </div>
+            </div>
+
+            <div class="cover-visual stagger s3">
+              <div class="cover-ring"></div>
+              <div class="cover-halo"></div>
+              <img src="user-assets/Burung.png" alt="Siluet Burung Terbang Makassar" class="cover-burung" />
+              <img src="user-assets/Rumah adat.png" alt="Ilustrasi Rumah Adat Balla Lompoa Makassar" class="cover-rumah" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 2: LATAR BELAKANG & URGENSI EDUKASI ================= -->
+      <section class="slide" data-index="1" data-chapter="BABAK I • KONTEKS & URGENSI" data-tc="TC 02:15" data-title="Latar Belakang & Urgensi Edukasi">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak I • Konteks Sejarah &amp; Pendidikan</span>
+            <h2 class="slide-title gissera">LATAR BELAKANG &amp; URGENSI EDUKASI</h2>
+            <p class="slide-lead">
+              Benteng Somba Opu merupakan episentrum kejayaan maritim Kerajaan Gowa-Tallo (abad ke-16–17), namun narasi sejarahnya membutuhkan jembatan media visual modern agar tetap hidup di benak generasi muda.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="split-2">
+            <div class="stack-cards stagger s2">
+              <div class="point-row">
+                <div class="point-num mono">01</div>
+                <div>
+                  <h3>Kesenjangan Literasi Sejarah Lokal</h3>
+                  <p>Generasi muda mengenal nama Benteng Somba Opu secara sepintas, tetapi belum memahami peran strategisnya sebagai bandar rempah internasional dan pusat peradaban Makassar.</p>
+                </div>
+              </div>
+
+              <div class="point-row">
+                <div class="point-num mono">02</div>
+                <div>
+                  <h3>Keterbatasan Media Konvensional</h3>
+                  <p>Penyajian sejarah berbasis teks panjang dan buku statis cenderung kurang memantik keterlibatan emosional pelajar yang tumbuh dalam ekosistem visual digital.</p>
+                </div>
+              </div>
+
+              <div class="point-row">
+                <div class="point-num mono">03</div>
+                <div>
+                  <h3>Peluang Dokumenter &amp; Projection Mapping</h3>
+                  <p>Visual dokumenter berpadu projection mapping menghidupkan kembali arsitektur, kapal pelayaran, pasar rempah, dan seni tradisi secara imersif serta mudah dicerna.</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="archive-plate stagger s3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="pill-tag">ARSIP VISUAL 01</span>
+                <span class="mono" style="font-size:11px; color:var(--muted);">ABAD XVI – XVII</span>
+              </div>
+              <div class="archive-img-wrap">
+                <img src="svg/01-benteng-somba-opu.svg" alt="Ilustrasi Vektor Benteng Somba Opu" />
+              </div>
+              <div>
+                <h3 class="gissera" style="font-size:18px; color:var(--gold-light); margin-bottom:4px;">BENTENG SOMBA OPU</h3>
+                <p style="font-size:12.5px; color:var(--muted);">
+                  Dibangun pada masa Raja Gowa IX Daeng Matanre Karaeng Tumapa'risi' Kallonna dan mencapai puncak kejayaan pada era Sultan Hasanuddin sebagai benteng induk perdagangan maritim timur Nusantara.
+                </p>
+              </div>
+              <div class="quote-ribbon">
+                "Melestarikan sejarah bukan sekadar menyimpan arsip masa lalu, melainkan menyalakan kembali cahayanya bagi generasi penerus."
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 3: RUMUSAN MASALAH & TUJUAN PEMBELAJARAN ================= -->
+      <section class="slide" data-index="2" data-chapter="BABAK II • LANDASAN AKADEMIK" data-tc="TC 03:30" data-title="Rumusan Masalah & Tujuan Pembelajaran">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak II • Landasan Akademik Tugas Akhir</span>
+            <h2 class="slide-title gissera">RUMUSAN MASALAH &amp; TUJUAN PEMBELAJARAN</h2>
+            <p class="slide-lead">
+              Perancangan media pendidikan budaya ini berpijak pada tiga persoalan utama desain edukatif serta merumuskan capaian belajar yang terukur bagi peserta didik dan pengunjung pameran.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="cols-2-eq">
+            <div class="column-panel stagger s2">
+              <div class="col-header">
+                <h3 class="gissera">RUMUSAN MASALAH</h3>
+                <span class="pill-tag">3 FOKUS KAJIAN</span>
+              </div>
+              <div class="item-list">
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>1</span></div>
+                  <div>
+                    <h4>Integrasi Narasi Dokumenter &amp; Proyeksi</h4>
+                    <p>Bagaimana merancang struktur cerita visual dokumenter Benteng Somba Opu yang runtut, akurat secara kultural, dan komunikatif untuk medium projection mapping?</p>
+                  </div>
+                </div>
+
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>2</span></div>
+                  <div>
+                    <h4>Penerjemahan Identitas Visual Makassar</h4>
+                    <p>Bagaimana menerjemahkan kekayaan warna, tipografi, ornamen tenun, dan ilustrasi kehidupan masyarakat Gowa-Tallo menjadi sistem visual yang autentik sekaligus modern?</p>
+                  </div>
+                </div>
+
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>3</span></div>
+                  <div>
+                    <h4>Fleksibilitas Implementasi Edukatif</h4>
+                    <p>Bagaimana menghadirkan media pembelajaran interaktif yang dapat dioperasikan secara luring di ruang kelas, museum, pameran budaya, hingga kanal digital?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="column-panel highlight stagger s3">
+              <div class="col-header">
+                <h3 class="gissera">CAPAIAN PEMBELAJARAN</h3>
+                <span class="pill-tag">3 RANAH EDUKASI</span>
+              </div>
+              <div class="item-list">
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>A</span></div>
+                  <div>
+                    <h4>Kognitif Sejarah Maritim</h4>
+                    <p>Peserta didik memahami kronologi Kerajaan Gowa-Tallo, peran Somba Opu dalam niaga rempah Nusantara, serta perjuangan mempertahankan kedaulatan bahari.</p>
+                  </div>
+                </div>
+
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>B</span></div>
+                  <div>
+                    <h4>Apresiasi Budaya Makassar</h4>
+                    <p>Menumbuhkan rasa bangga dan kepedulian terhadap warisan Balla Lompoa, seni Tari Pakarena, irama gendang Ganrang, serta filosofi <em>Siri' na Pacce</em>.</p>
+                  </div>
+                </div>
+
+                <div class="diamond-item">
+                  <div class="diamond-bullet"><span>C</span></div>
+                  <div>
+                    <h4>Literasi Visual &amp; Media Baru</h4>
+                    <p>Melatih kepekaan membaca simbol warna, komposisi siluet, tipografi tematik, dan teknik storytelling berbasis proyeksi cahaya sebagai medium pelestarian budaya.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 4: KONSEP DOKUMENTER BUDAYA & PENDEKATAN MEDIA ================= -->
+      <section class="slide" data-index="3" data-chapter="BABAK III • PENDEKATAN MEDIA" data-tc="TC 04:45" data-title="Konsep Dokumenter Budaya & Pendekatan Media">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak III • Strategi Kreatif &amp; Pedagogis</span>
+            <h2 class="slide-title gissera">KONSEP DOKUMENTER BUDAYA &amp; PENDEKATAN MEDIA</h2>
+            <p class="slide-lead">
+              Pendekatan dokumenter budaya Makassar dipilih untuk membangun atmosfer khidmat layaknya ruang pamer museum, sekaligus mengoptimalkan daya tangkap visual pada proyektor beresolusi tinggi.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="grid-2x2 stagger s2">
+            <article class="pillar-card">
+              <div class="pillar-icon">◈</div>
+              <div>
+                <h3>Narasi Kronologis 8 Babak</h3>
+                <p>Materi sejarah disusun seperti film dokumenter terstruktur—mengalir dari prolog benteng, arsitektur istana, pelayaran, perdagangan laut, dinamika pasar, seni tari, hingga kepahlawanan.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon">◐</div>
+              <div>
+                <h3>Kontras Tinggi Ramah Proyektor</h3>
+                <p>Latar gelap Deep Burgundy (#310812) dan hitam pekat (#000000) meminimalkan bias cahaya di ruang gelap, membuat sorotan Antique Gold (#C59553) dan siluet tampil tajam serta dramatis.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon">✦</div>
+              <div>
+                <h3>Storytelling Multisensori</h3>
+                <p>Memadukan gerak kamera perlahan, partikel cahaya emas, ombak paralaks, dan transisi geometris Makassar untuk menstimulasi imajinasi historis dan memperkuat daya ingat visual.</p>
+              </div>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon">❖</div>
+              <div>
+                <h3>Eksplorasi Edukatif Mandiri</h3>
+                <p>Pengajar maupun audiens dapat mengendalikan alur babak secara langsung (jeda, lompat scene, telaah latar belakang), mengubah tontonan pasif menjadi ruang diskusi aktif.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="pipeline-bar stagger s3" aria-label="Tahapan Perancangan Media">
+            <div class="pipe-step">
+              <small class="mono">TAHAP 01</small>
+              <strong>Riset Sejarah &amp; Arsip</strong>
+            </div>
+            <div class="pipe-step">
+              <small class="mono">TAHAP 02</small>
+              <strong>Identitas Visual</strong>
+            </div>
+            <div class="pipe-step">
+              <small class="mono">TAHAP 03</small>
+              <strong>Ilustrasi &amp; Vektor</strong>
+            </div>
+            <div class="pipe-step">
+              <small class="mono">TAHAP 04</small>
+              <strong>Projection Mapping</strong>
+            </div>
+            <div class="pipe-step">
+              <small class="mono">TAHAP 05</small>
+              <strong>Implementasi Edukasi</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 5: RISET IDENTITAS VISUAL ================= -->
+      <section class="slide" data-index="4" data-chapter="BABAK IV • IDENTITAS VISUAL" data-tc="TC 06:00" data-title="Riset Identitas Visual: Palet & Tipografi">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak IV • Sistem Desain Budaya Makassar</span>
+            <h2 class="slide-title gissera">RISET IDENTITAS VISUAL: PALET, TIPOGRAFI &amp; MOTIF</h2>
+            <p class="slide-lead">
+              Seluruh elemen grafis diturunkan dari artefak visual Kerajaan Gowa-Tallo—mengikat keterbacaan proyektor dengan simbolisme tradisi tenun sutra dan kejayaan bahari.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="palette-row stagger s2">
+            <div class="swatch-card">
+              <div class="swatch-top" style="background:#310812;">
+                <span class="swatch-hex mono">#310812</span>
+              </div>
+              <div class="swatch-body">
+                <h4>Deep Burgundy</h4>
+                <p>Mewakili kedalaman arsip sejarah, wibawa istana Gowa-Tallo, dan atmosfer ruang pamer dokumenter.</p>
+              </div>
+            </div>
+
+            <div class="swatch-card">
+              <div class="swatch-top" style="background:#000000;">
+                <span class="swatch-hex mono">#000000</span>
+              </div>
+              <div class="swatch-body">
+                <h4>Pure Black</h4>
+                <p>Memberi kontras optik maksimal untuk projection mapping, mempertegas siluet tokoh dan cahaya emas.</p>
+              </div>
+            </div>
+
+            <div class="swatch-card">
+              <div class="swatch-top" style="background:#7D1329;">
+                <span class="swatch-hex mono">#7D1329</span>
+              </div>
+              <div class="swatch-body">
+                <h4>Royal Maroon</h4>
+                <p>Simbol keberanian (<em>Ewako</em>), rona khas tenun sutra <em>Lipa Sabbe</em>, serta energi perjuangan Makassar.</p>
+              </div>
+            </div>
+
+            <div class="swatch-card">
+              <div class="swatch-top" style="background:#C59553;">
+                <span class="swatch-hex mono">#C59553</span>
+              </div>
+              <div class="swatch-body">
+                <h4>Antique Gold</h4>
+                <p>Melambangkan kejayaan niaga rempah, kemuliaan adat kerajaan, dan pancaran pelita sejarah.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="identity-lower stagger s3">
+            <div class="type-specimen">
+              <span class="pill-tag" style="align-self:flex-start;">TIPOGRAFI UTAMA • GISSERA</span>
+              <div class="type-big gissera">GISSERA — SOMBA OPU</div>
+              <div class="type-alpha gissera">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z • 0123456789</div>
+              <p style="font-size:12.5px; color:var(--muted); margin-top:2px;">
+                Digunakan khusus untuk judul babak, penanda bab dokumenter, dan tajuk layar proyektor; dipadukan tipografi editorial sans-serif berjarak lega agar tetap jernih dibaca dari kursi terjauh.
+              </p>
+            </div>
+
+            <div class="motif-box">
+              <span class="pill-tag" style="align-self:flex-start;">GRAMATIKA MOTIF VISUAL</span>
+              <div class="motif-strip">
+                <div class="motif-chip">
+                  <svg viewBox="0 0 80 34" aria-hidden="true">
+                    <path d="M10 17 L25 4 L40 17 L25 30 Z M40 17 L55 4 L70 17 L55 30 Z" fill="none" stroke="#C59553" stroke-width="1.8"/>
+                  </svg>
+                  <span>Tenun Lipa Sabbe</span>
+                </div>
+                <div class="motif-chip">
+                  <svg viewBox="0 0 80 34" aria-hidden="true">
+                    <path d="M2 22 Q22 6 42 20 T78 14" fill="none" stroke="#F3DEC0" stroke-width="1.8"/>
+                    <path d="M2 28 Q26 14 48 26 T78 22" fill="none" stroke="#C59553" stroke-width="1.4"/>
+                  </svg>
+                  <span>Garis Sutra</span>
+                </div>
+                <div class="motif-chip">
+                  <svg viewBox="0 0 80 34" aria-hidden="true">
+                    <path d="M0 18 Q20 6 40 18 T80 16 L80 34 L0 34 Z" fill="#7D1329"/>
+                    <path d="M0 24 Q22 30 44 22 T80 24" fill="none" stroke="#C59553" stroke-width="2"/>
+                  </svg>
+                  <span>Pita Maritim</span>
+                </div>
+              </div>
+              <p style="font-size:12px; color:var(--muted);">
+                Ketiga motif hadir konsisten pada bingkai situs, slide edukasi, dan lapisan gaya projection mapping untuk menjaga kesatuan identitas visual.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 6: EKSPLORASI ILUSTRASI & KEHIDUPAN MASYARAKAT ================= -->
+      <section class="slide" data-index="5" data-chapter="BABAK V • ARSIP ILUSTRASI" data-tc="TC 07:15" data-title="Eksplorasi Ilustrasi & Kehidupan Masa Lalu">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak V • Visualisasi Kehidupan Masyarakat Masa Lalu</span>
+            <h2 class="slide-title gissera">EKSPLORASI ILUSTRASI &amp; KONTEKS EDUKATIF</h2>
+            <p class="slide-lead">
+              Sepuluh aset ilustrasi dikurasi menjadi empat pilar pembelajaran budaya Makassar—arsitektur adat, peradaban bahari, seni Tari Pakarena (4 pose koreografi), dan kepahlawanan prajurit Gowa.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="showcase-4">
+            <article class="exhibit-card stagger s2">
+              <div class="exhibit-stage">
+                <img src="user-assets/Burung.png" alt="Formasi Burung Terbang" class="exhibit-burung-mini" />
+                <img src="user-assets/Rumah adat.png" alt="Rumah Adat Balla Lompoa Makassar" />
+              </div>
+              <div class="exhibit-body">
+                <span class="exhibit-meta">Arsitektur &amp; Kosmologi</span>
+                <h3 class="gissera">BALLA LOMPOA</h3>
+                <p>
+                  Rumah panggung tiga tingkat khas Makassar sebagai simbol harmoni alam dan pusat pemerintahan Gowa.
+                </p>
+              </div>
+            </article>
+
+            <article class="exhibit-card stagger s2">
+              <div class="exhibit-stage">
+                <img src="user-assets/Perahu.png" alt="Perahu Tradisional Pelaut Makassar" />
+              </div>
+              <div class="exhibit-body">
+                <span class="exhibit-meta">Peradaban Bahari</span>
+                <h3 class="gissera">PERAHU MAKASSAR</h3>
+                <p>
+                  Kepiawaian pelaut Gowa membaca angin musim, menghubungkan Somba Opu dengan jalur rempah Nusantara.
+                </p>
+              </div>
+            </article>
+
+            <article class="exhibit-card stagger s3">
+              <div class="exhibit-stage">
+                <div class="pakarena-quartet" id="pakarenaQuartet">
+                  <img src="user-assets/Pakarena-Pose-1.png" alt="Tari Pakarena Pose 1 Salam" data-pose="salam" />
+                  <img src="user-assets/Pakarena-Original.png" alt="Tari Pakarena Pose Utama" class="pakarena-lead" data-pose="utama" />
+                  <img src="user-assets/Pakarena-Pose-2.png" alt="Tari Pakarena Pose 2 Ayunan" data-pose="ayunan" />
+                  <img src="user-assets/Pakarena-Pose-3.png" alt="Tari Pakarena Pose 3 Putaran" data-pose="putaran" />
+                </div>
+              </div>
+              <div class="exhibit-body">
+                <span class="exhibit-meta">Seni Tari • 4 Pose Koreografi</span>
+                <h3 class="gissera">TARI PAKARENA</h3>
+                <p>
+                  Keanggunan Baju Bodo &amp; kipas emas dalam empat pose transparan: Utama, Salam, Ayunan, dan Putaran.
+                </p>
+                <div class="pose-pills" id="pakarenaPosePills" aria-label="Pilih Pose Tari Pakarena">
+                  <button type="button" class="pose-pill active" data-pose-pick="all">4 Pose</button>
+                  <button type="button" class="pose-pill" data-pose-pick="utama">Utama</button>
+                  <button type="button" class="pose-pill" data-pose-pick="salam">Salam</button>
+                  <button type="button" class="pose-pill" data-pose-pick="ayunan">Ayunan</button>
+                  <button type="button" class="pose-pill" data-pose-pick="putaran">Putaran</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="exhibit-card stagger s4">
+              <div class="exhibit-stage">
+                <div class="trio-warriors">
+                  <img src="user-assets/Siluet Orang 2.png" alt="Siluet Prajurit Gowa Kiri" />
+                  <img src="user-assets/Siluet Orang 1.png" alt="Siluet Prajurit Gowa Tengah" class="hero-center" />
+                  <img src="user-assets/Siluet Orang 3.png" alt="Siluet Prajurit Gowa Kanan" />
+                </div>
+              </div>
+              <div class="exhibit-body">
+                <span class="exhibit-meta">Kepahlawanan &amp; Siri' na Pacce</span>
+                <h3 class="gissera">PRAJURIT GOWA</h3>
+                <p>
+                  Formasi tiga prajurit menggambarkan keberanian mempertahankan kedaulatan dan martabat Benteng Somba Opu.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 7: NARASI BUDAYA & EKONOMI MARITIM (8 BABAK) ================= -->
+      <section class="slide" data-index="6" data-chapter="BABAK VI • STORYBOARD 8 SCENE" data-tc="TC 08:30" data-title="Narasi Budaya & Ekonomi Maritim (8 Babak)">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak VI • Storyboard Pertunjukan 53 Detik</span>
+            <h2 class="slide-title gissera">NARASI BUDAYA &amp; EKONOMI MARITIM (8 BABAK)</h2>
+            <p class="slide-lead">
+              Klik salah satu babak untuk meninjau pratinjau langsung proyektor atau arsip visual marun-emas—menyoroti Niaga Rempah Laut, Pasar Somba Opu, serta koreografi 4 pose Tari Pakarena &amp; Ganrang.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="storyboard-layout">
+            <div class="scenes-8-grid stagger s2" id="sbGrid">
+              <div class="scene-tile" data-sb="0">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 01</span><span class="scene-tc mono">00:00 – 00:06</span></div>
+                <h4>Prolog Benteng Somba Opu</h4>
+                <p>Pembuka tipografi Gissera, kisi Lipa Sabbe, dan gerbang benteng maritim.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="1">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 02</span><span class="scene-tc mono">00:06 – 00:13</span></div>
+                <h4>Kemegahan Balla Lompoa</h4>
+                <p>Arsitektur rumah adat panggung dengan cahaya fajar dan formasi burung.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="2">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 03</span><span class="scene-tc mono">00:13 – 00:20</span></div>
+                <h4>Pelayaran Pelaut Gowa</h4>
+                <p>Perahu layar tradisional menembus ombak paralaks di bawah bulan emas.</p>
+              </div>
+
+              <div class="scene-tile active-scene" data-sb="3">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 04 ★</span><span class="scene-tc mono">00:20 – 00:27</span></div>
+                <h4>Transaksi Rempah di Laut</h4>
+                <p>Pertemuan kapal niaga di perairan Makassar bertukar cengkeh, pala, &amp; emas.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="4">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 05 ★</span><span class="scene-tc mono">00:27 – 00:34</span></div>
+                <h4>Pasar Rempah Somba Opu</h4>
+                <p>Kios kayu berlentera, karung rempah, guci keramik, &amp; timbangan emas.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="5">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 06 ★</span><span class="scene-tc mono">00:34 – 00:41</span></div>
+                <h4>Tari Pakarena &amp; Ganrang</h4>
+                <p>Koreografi 4 pose penari Pakarena berpadu gelombang ritmis gendang Ganrang.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="6">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 07</span><span class="scene-tc mono">00:41 – 00:48</span></div>
+                <h4>Prajurit Gowa Bertahan</h4>
+                <p>Tiga siluet prajurit bangkit menjaga kehormatan &amp; kedaulatan benteng.</p>
+              </div>
+
+              <div class="scene-tile" data-sb="7">
+                <div class="scene-tile-top"><span class="scene-num mono">SCENE 08</span><span class="scene-tc mono">00:48 – 00:53</span></div>
+                <h4>Finale Ewako Makassar</h4>
+                <p>Penyatuan ornamen emas, pesan pelestarian sejarah, dan penutup dokumenter.</p>
+              </div>
+            </div>
+
+            <aside class="storyboard-preview stagger s3">
+              <div class="sb-mode-bar">
+                <span class="pill-tag" id="sbBadge">SCENE 04 • EKONOMI MARITIM</span>
+                <div class="sb-mode-toggle" role="group" aria-label="Mode Pratinjau Storyboard">
+                  <button type="button" class="sb-mode-btn active" id="sbModeLive">▶ Live Proyektor</button>
+                  <button type="button" class="sb-mode-btn" id="sbModeStatic">◈ Arsip Visual</button>
+                </div>
+              </div>
+
+              <div class="sb-frame live-mode" id="sbFrame">
+                <iframe id="sbLiveIframe" title="Pratinjau Live Proyektor Scene Storyboard"></iframe>
+                <img id="sbPreviewImg" src="svg/08-transaksi-rempah-di-laut.svg" alt="Pratinjau Scene Storyboard" />
+                <div class="sb-pakarena-stage" id="sbPakarenaStage" aria-label="4 Pose Tari Pakarena">
+                  <img src="user-assets/Pakarena-Pose-1.png" alt="Pakarena Pose Salam" />
+                  <img src="user-assets/Pakarena-Original.png" alt="Pakarena Pose Utama" class="lead" />
+                  <img src="user-assets/Pakarena-Pose-2.png" alt="Pakarena Pose Ayunan" />
+                  <img src="user-assets/Pakarena-Pose-3.png" alt="Pakarena Pose Putaran" />
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+                  <h3 class="gissera" id="sbTitle" style="font-size:18px; color:var(--gold-light); margin-bottom:4px;">TRANSAKSI REMPAH DI LAUT</h3>
+                  <span class="mono" style="font-size:10.5px; color:var(--muted);" id="sbTime">00:20 – 00:27</span>
+                </div>
+                <p id="sbDesc" style="font-size:12.2px; color:var(--muted); line-height:1.45;">
+                  Memvisualisasikan Somba Opu sebagai bandar niaga terbuka dunia: dua kapal bertemu di perairan Gowa dengan lintasan pertukaran rempah bernilai tinggi.
+                </p>
+              </div>
+
+              <div class="sb-thumbs" aria-label="Sorotan 3 Scene Budaya & Ekonomi">
+                <button type="button" class="sb-thumb-btn active" data-sb="3">
+                  <img src="svg/08-transaksi-rempah-di-laut.svg" alt="Scene 08 Niaga Laut" />
+                  <span>04. Niaga Laut</span>
+                </button>
+                <button type="button" class="sb-thumb-btn" data-sb="4">
+                  <img src="svg/07-pasar-rempah-somba-opu.svg" alt="Scene 07 Pasar Rempah" />
+                  <span>05. Pasar</span>
+                </button>
+                <button type="button" class="sb-thumb-btn" data-sb="5">
+                  <img src="user-assets/Pakarena-Original.png" alt="Scene 06 Tari Pakarena" class="contain-thumb" />
+                  <span>06. Pakarena</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 8: DEMONSTRASI LANGSUNG PROJECTION MAPPING ================= -->
+      <section class="slide" data-index="7" data-chapter="BABAK VII • DEMONSTRASI LANGSUNG" data-tc="TC 09:45" data-title="Demonstrasi Langsung Projection Mapping">
+        <div class="slide-inner">
+          <div class="demo-shell">
+            <div class="demo-header-row stagger s1">
+              <div class="chapter-head">
+                <span class="chapter-eyebrow">Babak VII • Simulasi Layar 16:9 Full HD</span>
+                <h2 class="slide-title gissera">DEMONSTRASI LANGSUNG PROJECTION MAPPING</h2>
+              </div>
+              <div class="demo-actions">
+                <button type="button" class="btn-action primary" id="btnDemoFullscreen">⛶ Layar Penuh Demo</button>
+                <a href="projection-demo.html" target="_blank" rel="noopener" class="btn-action outline">↗ Buka Tab Proyektor</a>
+              </div>
+            </div>
+
+            <div class="demo-theater stagger s2" id="demoTheater">
+              <div class="demo-aspect">
+                <iframe
+                  id="demoIframe"
+                  src="projection-demo.html"
+                  title="Demonstrasi Langsung Projection Mapping Somba Opu"
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <div class="demo-footer">
+                <p>
+                  <strong>Kontrol Sidang:</strong> Klik di dalam layar lalu tekan angka <strong>1–8</strong> untuk melompat antar-babak, atau gunakan tombol jeda/putar langsung pada teater.
+                </p>
+                <span class="pill-tag mono">1920 × 1080 • 8 SCENE LOOP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 9: NILAI EDUKATIF & IMPLEMENTASI PEMBELAJARAN ================= -->
+      <section class="slide" data-index="8" data-chapter="BABAK VIII • IMPLEMENTASI EDUKASI" data-tc="TC 11:00" data-title="Nilai Edukatif & Implementasi Pembelajaran">
+        <div class="slide-inner">
+          <div class="chapter-head stagger s1">
+            <span class="chapter-eyebrow">Babak VIII • Ekosistem Penerapan Media</span>
+            <h2 class="slide-title gissera">NILAI EDUKATIF &amp; IMPLEMENTASI PEMBELAJARAN</h2>
+            <p class="slide-lead">
+              Dirancang sebagai media pendidikan modular yang dapat diterapkan di ruang belajar formal, ruang pamer kebudayaan, hingga ekosistem konten edukatif digital.
+            </p>
+            <div class="gold-rule"></div>
+          </div>
+
+          <div class="impact-grid stagger s2">
+            <article class="impact-card">
+              <div class="impact-top">
+                <h3>1. Ruang Kelas &amp; Kurikulum Muatan Lokal</h3>
+                <span class="pill-tag">FORMAL</span>
+              </div>
+              <p>
+                Menjadi bahan ajar interaktif mata pelajaran Sejarah Indonesia, IPS, dan Seni Budaya di SMP/SMA maupun perguruan tinggi untuk memicu diskusi kritis tentang peradaban maritim Nusantara.
+              </p>
+              <div class="impact-metric">✦ Dampak: Meningkatkan retensi kronologi sejarah dan partisipasi tanya-jawab siswa.</div>
+            </article>
+
+            <article class="impact-card">
+              <div class="impact-top">
+                <h3>2. Museum &amp; Kawasan Benteng Somba Opu</h3>
+                <span class="pill-tag">HERITAGE</span>
+              </div>
+              <p>
+                Dapat dipasang sebagai layar informasi dokumenter atau ruang proyeksi mini di kawasan cagar budaya untuk membantu pengunjung membayangkan kemegahan Somba Opu pada masa silam.
+              </p>
+              <div class="impact-metric">✦ Dampak: Memperkaya pengalaman wisata edukasi melalui rekonstruksi visual.</div>
+            </article>
+
+            <article class="impact-card">
+              <div class="impact-top">
+                <h3>3. Pameran Budaya &amp; Pertunjukan Seni</h3>
+                <span class="pill-tag">IMERSIF</span>
+              </div>
+              <p>
+                Berfungsi sebagai sajian <em>projection mapping</em> panggung pada festival kebudayaan daerah, menghadirkan pertunjukan cahaya yang selaras dengan tarian tradisional maupun musik Ganrang.
+              </p>
+              <div class="impact-metric">✦ Dampak: Menarik minat audiens lintas generasi lewat pengalaman audio-visual megah.</div>
+            </article>
+
+            <article class="impact-card">
+              <div class="impact-top">
+                <h3>4. Media Sosial Edukatif (Instagram Reels)</h3>
+                <span class="pill-tag">DIGITAL 9:16</span>
+              </div>
+              <p>
+                Setiap babak cerita dapat diadaptasi menjadi serial mikro-dokumenter vertikal yang ringkas dan estetis guna menjangkau pelajar dan masyarakat umum secara luas di ruang digital.
+              </p>
+              <div class="impact-metric">✦ Dampak: Memperluas literasi budaya Makassar melampaui batas geografis.</div>
+            </article>
+          </div>
+
+          <div class="summary-strip stagger s3">
+            <div>
+              <strong class="gissera">100% LURING (OFFLINE)</strong>
+              <span>Siap diputar di kelas &amp; pameran tanpa ketergantungan internet</span>
+            </div>
+            <div>
+              <strong class="gissera">BERBASIS ARSIP BUDAYA</strong>
+              <span>Menyatukan akurasi nilai sejarah Makassar &amp; estetika kontemporer</span>
+            </div>
+            <div>
+              <strong class="gissera">MULTI-PLATFORM</strong>
+              <span>Selaras untuk web edukasi, layar proyektor 16:9, &amp; Reels 9:16</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SLIDE 10: PENUTUP & SESI TANYA JAWAB ================= -->
+      <section class="slide" data-index="9" data-chapter="EPILOG • PENUTUP &amp; DISKUSI" data-tc="TC 12:15" data-title="Penutup & Sesi Tanya Jawab">
+        <div class="slide-inner">
+          <div class="closing-wrap">
+            <div class="closing-emblem stagger s1">
+              <div class="closing-glow"></div>
+              <img src="user-assets/Burung.png" alt="Burung Terbang Makassar" class="burung" />
+              <img src="user-assets/Rumah adat.png" alt="Rumah Adat Makassar" class="rumah" />
+            </div>
+
+            <span class="chapter-eyebrow stagger s1" style="align-self:center;">Epilog • Pesan Pelestarian Budaya</span>
+
+            <h2 class="closing-title gissera stagger s2">EWAKO MAKASSAR</h2>
+            <p class="closing-tagline serif-editorial stagger s3">
+              "Merawat Cahaya Sejarah Somba Opu"
+            </p>
+
+            <p class="closing-msg stagger s3">
+              Melalui perpaduan dokumenter budaya dan projection mapping, kisah Kerajaan Gowa-Tallo tidak berhenti di halaman buku—melainkan terus menyala sebagai sumber pengetahuan, kebanggaan, dan inspirasi bagi generasi masa depan.
+            </p>
+
+            <div class="closing-qa-box stagger s4">
+              Terima Kasih • Sesi Tanya Jawab &amp; Diskusi Dewan Penguji
+            </div>
+
+            <div class="closing-actions stagger s5">
+              <a href="index.html" class="btn-action primary">← Kembali ke Website</a>
+              <button type="button" class="btn-action outline" id="btnRestartDeck">↺ Mulai Ulang Presentasi</button>
+              <a href="projection-demo.html" target="_blank" rel="noopener" class="btn-action outline">⛶ Layar Proyektor</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM PRESENTATION CONTROL DOCK -->
+    <footer class="dock">
+      <div class="progress-track" id="progressTrack" title="Klik untuk melompat ke posisi slide">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="dock-info">
+        <span class="slide-counter mono" id="slideCounter">01 / 10</span>
+        <span class="dock-slide-name" id="dockSlideName">Sampul Tugas Akhir</span>
+      </div>
+
+      <div class="dock-controls">
+        <button type="button" class="ctrl-btn" id="btnPrev" title="Slide Sebelumnya (←)">‹ Prev</button>
+        <button type="button" class="ctrl-btn" id="btnNext" title="Slide Berikutnya (→ / Space)">Next ›</button>
+        <span class="dock-divider" aria-hidden="true"></span>
+        <button type="button" class="ctrl-btn" id="btnNotes" title="Tampilkan Catatan Presenter (N)">
+          Catatan <span class="kbd">N</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnGrid" title="Ikhtisar Semua Slide (G)">
+          Grid <span class="kbd">G</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnFullscreen" title="Mode Layar Penuh (F)">
+          Fullscreen <span class="kbd">F</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SPEAKER NOTES DRAWER (N) -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Catatan Presenter">
+    <div class="notes-head">
+      <div class="notes-head-title">
+        <span style="color:var(--gold);">✦</span>
+        <strong>Catatan Presenter</strong>
+        <span class="pill-tag mono" id="notesSlideTag">01 / 10</span>
+      </div>
+      <button type="button" class="ctrl-btn" id="btnCloseNotes" style="height:28px; padding:0 9px;">✕</button>
+    </div>
+    <div class="notes-body">
+      <div class="notes-cue" id="notesCue">ESTIMASI DURASI: ~1 MENIT • PEMBUKAAN SIDANG</div>
+      <p class="notes-script" id="notesScript"></p>
+      <div class="notes-tips" id="notesTips"></div>
+    </div>
+  </aside>
+
+  <!-- SLIDE OVERVIEW GRID MODAL (G) -->
+  <div class="grid-modal" id="gridModal" role="dialog" aria-modal="true" aria-label="Ikhtisar Slide Presentasi">
+    <div class="grid-modal-head">
+      <div>
+        <span class="chapter-eyebrow" style="margin-bottom:6px;">Navigasi Cepat Sidang</span>
+        <h2 class="gissera">IKHTISAR 10 SLIDE PRESENTASI</h2>
+      </div>
+      <button type="button" class="ctrl-btn" id="btnCloseGrid">✕ Tutup <span class="kbd">ESC</span></button>
+    </div>
+
+    <div class="overview-cards" id="overviewCards"></div>
+
+    <div class="shortcut-footer">
+      <span><span class="kbd">←</span> <span class="kbd">→</span> / <span class="kbd">Space</span> Pindah Slide</span>
+      <span><span class="kbd">N</span> Catatan Presenter</span>
+      <span><span class="kbd">G</span> Ikhtisar Grid</span>
+      <span><span class="kbd">F</span> Layar Penuh</span>
+      <span><span class="kbd">Home</span> / <span class="kbd">End</span> Awal &amp; Akhir</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+
+      // UI Elements
+      const topChapter = document.getElementById('topChapter');
+      const topTimecode = document.getElementById('topTimecode');
+      const slideCounter = document.getElementById('slideCounter');
+      const dockSlideName = document.getElementById('dockSlideName');
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnNotes = document.getElementById('btnNotes');
+      const btnGrid = document.getElementById('btnGrid');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const btnCloseNotes = document.getElementById('btnCloseNotes');
+      const btnCloseGrid = document.getElementById('btnCloseGrid');
+      const btnRestartDeck = document.getElementById('btnRestartDeck');
+      const btnDemoFullscreen = document.getElementById('btnDemoFullscreen');
+      const demoTheater = document.getElementById('demoTheater');
+
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesSlideTag = document.getElementById('notesSlideTag');
+      const notesCue = document.getElementById('notesCue');
+      const notesScript = document.getElementById('notesScript');
+      const notesTips = document.getElementById('notesTips');
+
+      const gridModal = document.getElementById('gridModal');
+      const overviewCards = document.getElementById('overviewCards');
+
+      // Speaker Notes per Slide (Tailored for Academic Defense / Sidang Tugas Akhir)
+      const speakerNotes = [
+        {
+          cue: 'DURASI: ~1 MENIT • PEMBUKAAN SIDANG',
+          script: 'Selamat pagi/siang kepada Dewan Penguji yang terhormat. Hari ini saya mempresentasikan karya Tugas Akhir bidang Media Pendidikan berjudul "SOMBA OPU: Media Pendidikan Budaya Makassar Berbasis Dokumenter & Projection Mapping". Karya ini dirancang untuk menghidupkan kembali narasi sejarah Kerajaan Gowa-Tallo melalui pengalaman visual yang imersif dan komunikatif.',
+          tips: 'Tip: Pastikan kolom Nama Mahasiswa, NIM, dan Program Studi pada sampul sudah sesuai sebelum sidang dimulai.'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • URGENSI SEJARAH & PENDIDIKAN',
+          script: 'Benteng Somba Opu pernah menjadi jantung maritim dan bandar rempah dunia pada abad ke-16 hingga ke-17. Namun, banyak generasi muda hanya mengenalnya sebagai nama lokasi tanpa memahami kekayaan budayanya. Karena media teks konvensional kurang memikat pelajar era visual, hadir kebutuhan mendesak akan media dokumenter interaktif berbasis projection mapping.',
+          tips: 'Tip: Arahkan perhatian penguji pada arsip visual Benteng Somba Opu di kanan sebagai pengikat konteks sejarah.'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • RUMUSAN MASALAH & CAPAIAN',
+          script: 'Perancangan ini menjawab tiga rumusan masalah: struktur narasi dokumenter yang komunikatif, penerjemahan identitas visual Makassar secara autentik, dan fleksibilitas penerapan lintas ruang. Hasilnya diarahkan untuk mencapai tiga ranah pembelajaran: pemahaman kognitif sejarah maritim, apresiasi budaya lokal, serta literasi visual media baru.',
+          tips: 'Tip: Tekankan keseimbangan antara aspek estetika desain dan tujuan pedagogis (pembelajaran).'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • KONSEP & PENDEKATAN MEDIA',
+          script: 'Mengapa gaya dokumenter budaya Makassar? Pertama, narasi disusun kronologis dalam 8 babak agar alur belajar runtut. Kedua, latar gelap berkontras tinggi dipilih secara teknis agar hasil proyektor di ruang gelap tetap tajam dan minim pantulan. Ketiga, pendekatan multisensori dan kendali interaktif menjadikan audiens aktif berdiskusi.',
+          tips: 'Tip: Tunjukkan alur 5 tahap di bagian bawah sebagai bukti proses perancangan yang sistematis.'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • SISTEM IDENTITAS VISUAL',
+          script: 'Identitas visual berakar pada empat warna utama: Deep Burgundy (#310812) untuk kedalaman arsip, Pure Black (#000000) untuk kontras proyektor, Royal Maroon (#7D1329) yang merepresentasikan keberanian dan sutra Lipa Sabbe, serta Antique Gold (#C59553) sebagai simbol kejayaan rempah. Tipografi Gissera menjadi jangkar monumental yang dipadukan motif tenun dan gelombang maritim.',
+          tips: 'Tip: Jelaskan bahwa setiap pilihan warna memiliki alasan ganda—filosofi budaya Makassar sekaligus fungsi optik proyektor.'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • KURASI ILUSTRASI MASYARAKAT',
+          script: 'Pada tahap visualisasi, sepuluh aset ilustrasi dirangkum menjadi empat pilar edukasi: Balla Lompoa yang mengajarkan kosmologi arsitektur rumah panggung, Perahu Makassar untuk kejayaan bahari, empat pose transparan Tari Pakarena (Utama, Salam, Ayunan, Putaran) sebagai ikon seni tradisi, serta formasi tiga Prajurit Gowa yang melambangkan nilai Siri\' na Pacce.',
+          tips: 'Tip: Klik tombol pose (Utama, Salam, Ayunan, Putaran) pada kartu Tari Pakarena untuk menunjukkan detail koreografi secara dekat.'
+        },
+        {
+          cue: 'DURASI: ~2 MENIT • STORYBOARD 8 BABAK',
+          script: 'Seluruh ilustrasi dan aset vektor marun-emas dirangkai menjadi pertunjukan 53 detik berisi 8 babak. Sorotan utama berada pada babak 4 hingga 6—Transaksi Rempah di Laut, Pasar Somba Opu, serta Tari Pakarena & Ganrang—yang kini dapat ditinjau langsung dalam mode Live Proyektor maupun Arsip Visual selaras palet resmi.',
+          tips: 'Tip: Klik tombol 04. Niaga Laut, 05. Pasar, dan 06. Pakarena atau beralih antara mode Live Proyektor dan Arsip Visual.'
+        },
+        {
+          cue: 'DURASI: ~2–3 MENIT • DEMONSTRASI LANGSUNG',
+          script: 'Berikut adalah demonstrasi langsung simulasi Projection Mapping 16:9 Full HD. Seluruh 8 babak dapat diputar secara mulus maupun dikendalikan langsung menggunakan tombol angka 1 sampai 8 untuk mendalami babak tertentu selama proses belajar mengajar berlangsung.',
+          tips: 'Tip: Klik tombol "⛶ Layar Penuh Demo" atau "↗ Buka Tab Proyektor" bila ingin menampilkan pertunjukan secara penuh ke layar sidang.'
+        },
+        {
+          cue: 'DURASI: ~1.5 MENIT • IMPLEMENTASI PEMBELAJARAN',
+          script: 'Dari sisi pemanfaatan, media ini fleksibel diterapkan di empat ekosistem: sebagai bahan ajar sejarah di kelas, instalasi edukatif di kawasan Museum Benteng Somba Opu, visual panggung pada pameran budaya, serta potongan mikro-dokumenter 9:16 untuk Instagram Reels. Seluruh sistem berjalan 100% luring sehingga andal di berbagai kondisi fasilitas.',
+          tips: 'Tip: Tegaskan keunggulan operasional luring (offline) yang sangat relevan untuk sekolah dan pameran daerah.'
+        },
+        {
+          cue: 'DURASI: ~1 MENIT • PENUTUP & TANYA JAWAB',
+          script: 'Sebagai penutup, "Ewako Makassar — Merawat Cahaya Sejarah Somba Opu" adalah ajakan agar warisan sejarah kita tidak sekadar tersimpan di arsip, melainkan terus menyala lewat media pendidikan yang bermakna. Terima kasih atas perhatian Dewan Penguji, saya siap memasuki sesi tanya jawab.',
+          tips: 'Tip: Gunakan tombol Grid (G) jika penguji meminta kembali ke slide tertentu selama sesi tanya jawab.'
+        }
+      ];
+
+      // Storyboard Interactive Data for Slide 7
+      const storyboardItems = [
+        {
+          scene: 1,
+          badge: 'SCENE 01 • PROLOG BENTENG',
+          time: '00:00 – 00:06',
+          title: 'PROLOG BENTENG SOMBA OPU',
+          desc: 'Memperkenalkan latar tempat dan kemegahan gerbang bata merah Benteng Somba Opu dengan kisi geometris emas dan tajuk Gissera.',
+          img: 'svg/01-benteng-somba-opu.svg'
+        },
+        {
+          scene: 2,
+          badge: 'SCENE 02 • ARSITEKTUR ISTANA',
+          time: '00:06 – 00:13',
+          title: 'BALLA LOMPOA',
+          desc: 'Rumah panggung adat Makassar tampil di tengah pendar fajar emas bersama formasi burung terbang sebagai pembuka kehidupan kota benteng.',
+          img: 'user-assets/Rumah adat.png'
+        },
+        {
+          scene: 3,
+          badge: 'SCENE 03 • PERADABAN BAHARI',
+          time: '00:13 – 00:20',
+          title: 'PELAYARAN PELAUT GOWA',
+          desc: 'Kapal layar tradisional Makassar melintasi lapisan ombak marun-emas di bawah sinar bulan, merepresentasikan jiwa maritim Nusantara.',
+          img: 'user-assets/Perahu.png'
+        },
+        {
+          scene: 4,
+          badge: 'SCENE 04 • EKONOMI MARITIM',
+          time: '00:20 – 00:27',
+          title: 'TRANSAKSI REMPAH DI LAUT',
+          desc: 'Memvisualisasikan Somba Opu sebagai bandar niaga terbuka dunia: dua kapal bertemu di perairan Gowa dengan lintasan pertukaran rempah bernilai tinggi.',
+          img: 'svg/08-transaksi-rempah-di-laut.svg'
+        },
+        {
+          scene: 5,
+          badge: 'SCENE 05 • KEHIDUPAN EKONOMI',
+          time: '00:27 – 00:34',
+          title: 'PASAR REMPAH SOMBA OPU',
+          desc: 'Suasana pasar tradisional yang hangat dengan lentera gantung, karung rempah, guci keramik, dan timbangan emas sebagai simbol kemakmuran.',
+          img: 'svg/07-pasar-rempah-somba-opu.svg'
+        },
+        {
+          scene: 6,
+          badge: 'SCENE 06 • SENI & TRADISI',
+          time: '00:34 – 00:41',
+          title: 'TARI PAKARENA & GANRANG',
+          desc: 'Koreografi empat pose karakter Tari Pakarena (Utama, Salam, Ayunan, Putaran) berpadu gelombang akustik ritmis gendang Ganrang Makassar.',
+          img: 'svg/06-pertunjukan-tari-pakarena.svg',
+          pakarenaStage: true
+        },
+        {
+          scene: 7,
+          badge: 'SCENE 07 • KEPAHLAWANAN',
+          time: '00:41 – 00:48',
+          title: 'PRAJURIT GOWA BERTAHAN',
+          desc: 'Formasi heroik prajurit Makassar mempertahankan kedaulatan Benteng Somba Opu—menyalakan semangat Ayam Jantan dari Timur.',
+          img: 'user-assets/Siluet Orang 1.png'
+        },
+        {
+          scene: 8,
+          badge: 'SCENE 08 • EPILOG CAHAYA',
+          time: '00:48 – 00:53',
+          title: 'FINALE EWAKO MAKASSAR',
+          desc: 'Puncak pertunjukan menyatukan seluruh motif visual dan pesan pelestarian budaya Somba Opu dalam pancaran cahaya emas.',
+          img: 'svg/01-benteng-somba-opu.svg'
+        }
+      ];
+
+      // Build Overview Grid Cards
+      function buildOverviewGrid() {
+        overviewCards.innerHTML = '';
+        slides.forEach((sl, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ov-card' + (idx === current ? ' current' : '');
+          btn.dataset.goto = String(idx);
+          const numStr = String(idx + 1).padStart(2, '0');
+          btn.innerHTML = `
+            <div>
+              <div class="ov-num mono">
+                <span>SLIDE ${numStr}</span>
+                <span>${sl.dataset.tc || ''}</span>
+              </div>
+              <div class="ov-title">${sl.dataset.title || ''}</div>
+            </div>
+            <div class="ov-sub">${sl.dataset.chapter || ''}</div>
+          `;
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            toggleGrid(false);
+          });
+          overviewCards.appendChild(btn);
+        });
+      }
+
+      function updateNotes(idx) {
+        const note = speakerNotes[idx] || speakerNotes[0];
+        const numStr = String(idx + 1).padStart(2, '0');
+        notesSlideTag.textContent = `${numStr} / ${String(total).padStart(2, '0')}`;
+        notesCue.textContent = note.cue;
+        notesScript.textContent = note.script;
+        notesTips.textContent = note.tips;
+      }
+
+      function goTo(targetIdx, updateHash = true) {
+        const nextIdx = Math.max(0, Math.min(total - 1, targetIdx));
+        const goingForward = nextIdx >= current;
+
+        slides.forEach((sl, idx) => {
+          sl.classList.remove('active', 'prev-exit');
+          if (idx === nextIdx) {
+            sl.classList.add('active');
+            sl.scrollTop = 0;
+          } else if (idx < nextIdx || (idx === current && goingForward)) {
+            sl.classList.add('prev-exit');
+          }
+        });
+
+        current = nextIdx;
+        const activeSlide = slides[current];
+        const numStr = String(current + 1).padStart(2, '0');
+        const totStr = String(total).padStart(2, '0');
+
+        slideCounter.textContent = `${numStr} / ${totStr}`;
+        dockSlideName.textContent = activeSlide.dataset.title || '';
+        topChapter.textContent = activeSlide.dataset.chapter || '';
+        topTimecode.textContent = activeSlide.dataset.tc || '';
+        progressFill.style.width = `${((current + 1) / total) * 100}%`;
+
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        updateNotes(current);
+        syncStoryboardLive();
+
+        // Sync grid highlight
+        overviewCards.querySelectorAll('.ov-card').forEach((card, i) => {
+          card.classList.toggle('current', i === current);
+        });
+
+        if (updateHash) {
+          try {
+            history.replaceState(null, '', `#slide-${current + 1}`);
+          } catch (_) {
+            // Safe fallback on restricted file:// histories
+          }
+        }
+      }
+
+      function toggleNotes(force) {
+        const willOpen = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+        notesDrawer.classList.toggle('open', willOpen);
+        btnNotes.classList.toggle('active', willOpen);
+      }
+
+      function toggleGrid(force) {
+        const willOpen = typeof force === 'boolean' ? force : !gridModal.classList.contains('open');
+        gridModal.classList.toggle('open', willOpen);
+        btnGrid.classList.toggle('active', willOpen);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      // Slide 6 Interactive Tari Pakarena 4-Pose Selector
+      const pakarenaQuartet = document.getElementById('pakarenaQuartet');
+      const pakarenaPills = document.querySelectorAll('#pakarenaPosePills .pose-pill');
+      pakarenaPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const pick = pill.dataset.posePick;
+          pakarenaPills.forEach(p => p.classList.toggle('active', p === pill));
+          if (!pakarenaQuartet) return;
+          const imgs = pakarenaQuartet.querySelectorAll('img');
+          if (pick === 'all') {
+            pakarenaQuartet.classList.remove('single-mode');
+            imgs.forEach(im => im.classList.remove('is-focused'));
+          } else {
+            pakarenaQuartet.classList.add('single-mode');
+            imgs.forEach(im => im.classList.toggle('is-focused', im.dataset.pose === pick));
+          }
+        });
+      });
+
+      // Storyboard Interactive Selection (Slide 7)
+      const sbBadge = document.getElementById('sbBadge');
+      const sbTime = document.getElementById('sbTime');
+      const sbFrame = document.getElementById('sbFrame');
+      const sbLiveIframe = document.getElementById('sbLiveIframe');
+      const sbPreviewImg = document.getElementById('sbPreviewImg');
+      const sbTitle = document.getElementById('sbTitle');
+      const sbDesc = document.getElementById('sbDesc');
+      const sbModeLive = document.getElementById('sbModeLive');
+      const sbModeStatic = document.getElementById('sbModeStatic');
+      let sbIndex = 3;
+      let sbLiveMode = true;
+
+      function syncStoryboardLive() {
+        const item = storyboardItems[sbIndex];
+        if (!item || !sbFrame || !sbLiveIframe) return;
+        const onSlide7 = current === 6;
+
+        sbFrame.classList.toggle('live-mode', sbLiveMode);
+        sbFrame.classList.toggle('pakarena-static-mode', !sbLiveMode && Boolean(item.pakarenaStage));
+        sbModeLive.classList.toggle('active', sbLiveMode);
+        sbModeStatic.classList.toggle('active', !sbLiveMode);
+
+        if (sbLiveMode && onSlide7) {
+          const targetUrl = `projection-demo.html?scene=${item.scene}&preview=1&nobanner=1`;
+          if (sbLiveIframe.dataset.loadedUrl !== targetUrl) {
+            sbLiveIframe.src = targetUrl;
+            sbLiveIframe.dataset.loadedUrl = targetUrl;
+          }
+        } else if (sbLiveIframe.dataset.loadedUrl) {
+          sbLiveIframe.src = 'about:blank';
+          sbLiveIframe.dataset.loadedUrl = '';
+        }
+      }
+
+      function selectStoryboard(idx) {
+        const item = storyboardItems[idx];
+        if (!item) return;
+        sbIndex = idx;
+        sbBadge.textContent = item.badge;
+        sbTime.textContent = item.time;
+        sbPreviewImg.src = item.img;
+        sbPreviewImg.alt = item.title;
+        sbTitle.textContent = item.title;
+        sbDesc.textContent = item.desc;
+
+        document.querySelectorAll('#sbGrid .scene-tile').forEach(el => {
+          el.classList.toggle('active-scene', Number(el.dataset.sb) === idx);
+        });
+        document.querySelectorAll('.sb-thumb-btn').forEach(el => {
+          el.classList.toggle('active', Number(el.dataset.sb) === idx);
+        });
+        syncStoryboardLive();
+      }
+
+      sbModeLive.addEventListener('click', () => {
+        sbLiveMode = true;
+        syncStoryboardLive();
+      });
+
+      sbModeStatic.addEventListener('click', () => {
+        sbLiveMode = false;
+        syncStoryboardLive();
+      });
+
+      document.querySelectorAll('#sbGrid .scene-tile, .sb-thumb-btn').forEach(el => {
+        el.addEventListener('click', () => {
+          selectStoryboard(Number(el.dataset.sb));
+        });
+      });
+
+      // Controls Bindings
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnNotes.addEventListener('click', () => toggleNotes());
+      btnCloseNotes.addEventListener('click', () => toggleNotes(false));
+      btnGrid.addEventListener('click', () => toggleGrid());
+      btnCloseGrid.addEventListener('click', () => toggleGrid(false));
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+      btnRestartDeck.addEventListener('click', () => goTo(0));
+
+      btnDemoFullscreen.addEventListener('click', () => {
+        if (demoTheater.requestFullscreen) {
+          demoTheater.requestFullscreen().catch(() => {});
+        }
+      });
+
+      progressTrack.addEventListener('click', e => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const idx = Math.min(total - 1, Math.floor(ratio * total));
+        goTo(idx);
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        btnFullscreen.classList.toggle('active', Boolean(document.fullscreenElement));
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', e => {
+        const target = e.target;
+        const isEditing = target && (
+          target.isContentEditable ||
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA'
+        );
+        if (isEditing) {
+          if (e.key === 'Escape') target.blur();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (gridModal.classList.contains('open')) {
+            toggleGrid(false);
+            return;
+          }
+          if (notesDrawer.classList.contains('open')) {
+            toggleNotes(false);
+            return;
+          }
+        }
+
+        if (gridModal.classList.contains('open')) {
+          if (e.key.toLowerCase() === 'g') {
+            e.preventDefault();
+            toggleGrid(false);
+          }
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowRight':
+          case 'PageDown':
+            e.preventDefault();
+            goTo(current + 1);
+            break;
+          case ' ':
+            if (target && (target.tagName === 'BUTTON' || target.tagName === 'A')) return;
+            e.preventDefault();
+            goTo(current + 1);
+            break;
+          case 'ArrowLeft':
+          case 'PageUp':
+            e.preventDefault();
+            goTo(current - 1);
+            break;
+          case 'Home':
+            e.preventDefault();
+            goTo(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            goTo(total - 1);
+            break;
+          case 'f':
+          case 'F':
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+          case 'n':
+          case 'N':
+            e.preventDefault();
+            toggleNotes();
+            break;
+          case 'g':
+          case 'G':
+            e.preventDefault();
+            toggleGrid();
+            break;
+        }
+      });
+
+      // Touch Swipe Navigation
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const stageEl = document.getElementById('stage');
+      stageEl.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      stageEl.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      // Initialize from URL hash if present
+      buildOverviewGrid();
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      const initialIdx = hashMatch ? Math.max(0, Math.min(total - 1, parseInt(hashMatch[1], 10) - 1)) : 0;
+      goTo(initialIdx, false);
+    })();
+  </script>
+</body>
+</html>
